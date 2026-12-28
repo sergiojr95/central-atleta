@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Central do Atleta — 180D</title>
-  <meta name="theme-color" content="#0A0D14" />
+  <meta name="theme-color" content="#0B0D10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,648 +18,616 @@
         extend: {
           fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
-            obsidian: '#0A0D14',
-            slateDeep: '#111827',
-            accentOrange: '#FF7A00',
-            accentCyan: '#00D2FF',
-            accentLime: '#D9F99D',
-            accentYellow: '#EAB308',
-            accentEmerald: '#10B981',
+            bgBase: '#0B0D10',
+            cardBg: '#14171D',
+            cardBorder: '#232833',
+            accentOrange: '#FF6B00',
+            accentCyan: '#00D4FF',
           }
         }
       }
     };
   </script>
   <style>
-    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
-    body {
-      background-color: #0A0D14;
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(255, 122, 0, 0.14) 0%, transparent 38%),
-        radial-gradient(circle at 88% 18%, rgba(0, 210, 255, 0.11) 0%, transparent 40%),
-        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.07) 0%, transparent 45%);
-      background-attachment: fixed;
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: #0B0D10;
       color: #F8FAFC;
       font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* Glassmorphic cards */
-    .glass-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+    button, [role="button"], input, select, textarea, label {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .glass-dock {
-      background: rgba(14, 18, 28, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+    button, [role="button"] {
+      cursor: pointer;
+    }
+
+    .app-container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 16px 140px 16px;
+    }
+
+    .sport-card {
+      background-color: #14171D;
+      border: 1px solid #232833;
+      border-radius: 24px;
+      box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.65);
+    }
+
+    .bottom-dock {
+      background-color: rgba(20, 23, 29, 0.94);
+      border: 1px solid #232833;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
     }
 
     /* Animated water waves */
-    @keyframes waveMove {
+    @keyframes waveFlow {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
-    .water-wave-1 {
-      animation: waveMove 4.5s linear infinite;
+    .water-wave-a {
+      animation: waveFlow 4s linear infinite;
     }
-    .water-wave-2 {
-      animation: waveMove 7s linear infinite reverse;
+    .water-wave-b {
+      animation: waveFlow 6.5s linear infinite reverse;
       opacity: 0.55;
     }
-    .water-level-group {
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    .water-fill-group {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* SVG Ring transitions */
-    .ring-progress {
-      transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    /* SVG Ring transition */
+    .ring-anim {
+      transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Muscle anatomy highlights */
-    .muscle-part {
-      fill: rgba(255, 255, 255, 0.09);
-      stroke: rgba(255, 255, 255, 0.14);
-      stroke-width: 0.9;
-      transition: fill 0.35s ease, filter 0.35s ease, stroke 0.35s ease;
+    /* Anatomy SVG highlights */
+    .muscle-zone {
+      fill: #1E232E;
+      stroke: #2F3646;
+      stroke-width: 1;
+      transition: fill 0.3s ease, stroke 0.3s ease, filter 0.3s ease;
     }
-    .muscle-active {
-      fill: #FF7A00 !important;
-      stroke: #FFB067 !important;
-      filter: drop-shadow(0 0 8px rgba(255, 122, 0, 0.75));
+    .muscle-primary {
+      fill: #FF6B00 !important;
+      stroke: #FFA366 !important;
+      filter: drop-shadow(0 0 7px rgba(255, 107, 0, 0.75));
     }
     .muscle-secondary {
-      fill: rgba(255, 122, 0, 0.45) !important;
-      stroke: rgba(255, 176, 103, 0.65) !important;
-      filter: drop-shadow(0 0 4px rgba(255, 122, 0, 0.4));
+      fill: rgba(255, 107, 0, 0.42) !important;
+      stroke: rgba(255, 163, 102, 0.65) !important;
     }
     .muscle-cardio {
-      fill: #00D2FF !important;
-      stroke: #7CE8FF !important;
-      filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.7));
+      fill: #00D4FF !important;
+      stroke: #80E9FF !important;
+      filter: drop-shadow(0 0 7px rgba(0, 212, 255, 0.75));
+    }
+
+    /* Mic pulse animation */
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.75); }
+      70% { box-shadow: 0 0 0 18px rgba(255, 107, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0); }
+    }
+    .mic-active {
+      animation: pulseRing 1.3s infinite;
+      background: linear-gradient(135deg, #EF4444, #FF6B00) !important;
     }
 
     /* Custom subtle scrollbar */
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 999px; }
-
-    /* Fade in tabs */
-    .tab-panel { animation: fadeIn 0.25s ease-out; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Pulsing Mic Animation */
-    @keyframes micPulse {
-      0% { box-shadow: 0 0 0 0 rgba(255, 122, 0, 0.7); }
-      70% { box-shadow: 0 0 0 18px rgba(255, 122, 0, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(255, 122, 0, 0); }
-    }
-    .mic-recording {
-      animation: micPulse 1.4s infinite;
-      background: linear-gradient(135deg, #EF4444, #FF7A00) !important;
-    }
+    ::-webkit-scrollbar-thumb { background: #232833; border-radius: 999px; }
   </style>
 </head>
-<body class="pb-[130px] selection:bg-orange-500/30 selection:text-orange-200">
+<body>
+
+  <!-- ==================== TOAST NOTIFICATION (STRICT DISPLAY NONE) ==================== -->
+  <div id="toast-box" style="display: none;" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#14171D] border border-[#232833] shadow-2xl text-xs font-semibold text-white max-w-[90vw]">
+    <span id="toast-indicator" class="w-2.5 h-2.5 rounded-full bg-[#00D4FF] shrink-0"></span>
+    <span id="toast-message" class="truncate">Pronto</span>
+  </div>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="app-container">
 
     <!-- ==================== TAB 1: HOJE ==================== -->
-    <section id="tab-hoje" class="tab-panel space-y-4">
-      <!-- Header -->
-      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+    <section id="panel-hoje" style="display: block;" class="space-y-4">
+      <!-- Top Header -->
+      <header class="flex items-center justify-between gap-2 pt-1">
         <div>
-          <div class="flex items-center gap-2.5">
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Olá, Sérgio</h1>
-            <span id="sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/5 border border-white/10 text-slate-300">
-              <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-              <span id="sync-text">Modo Local</span>
+          <div class="flex items-center gap-2">
+            <h1 class="text-2xl font-extrabold tracking-tight text-white">Central 180D</h1>
+            <span id="connection-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#14171D] border border-[#232833] text-slate-300">
+              <span id="connection-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span id="connection-label">Local</span>
             </span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5 flex items-center gap-2">
-            <span id="day-counter" class="text-orange-400 font-semibold">Dia 1 de 180</span>
-            <span>•</span>
-            <span id="today-date-label">Projeto Atleta Híbrido</span>
-          </p>
+          <p id="header-date-text" class="text-xs text-slate-400 mt-0.5">Projeto Atleta Híbrido</p>
         </div>
 
-        <!-- Day Type Toggle -->
-        <div class="inline-flex p-1 rounded-full bg-white/5 border border-white/10 self-start sm:self-auto">
-          <button id="btn-day-treino" onclick="setDayType('treino')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#FF7A00] text-white shadow-lg shadow-orange-500/25">
-            Treino (2100)
+        <!-- Day Goal Switcher -->
+        <div class="inline-flex p-1 rounded-full bg-[#14171D] border border-[#232833]">
+          <button type="button" id="btn-mode-treino" onclick="window.setDayMode('treino')" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#FF6B00] text-white transition">
+            Treino
           </button>
-          <button id="btn-day-descanso" onclick="setDayType('descanso')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all text-slate-400 hover:text-white">
-            Descanso (1850)
+          <button type="button" id="btn-mode-descanso" onclick="window.setDayMode('descanso')" class="px-3 py-1.5 rounded-full text-[11px] font-bold text-slate-400 transition">
+            Descanso
           </button>
         </div>
       </header>
 
-      <!-- Card 1: Seu Balanço Diário -->
-      <div class="glass-card rounded-3xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <!-- 1. CARD RECUPERAÇÃO & CORRIDA (GARMIN + RUNNA) -->
+      <div class="sport-card p-5">
+        <div class="flex items-center justify-between mb-3">
           <div>
-            <h2 class="text-base font-bold text-white">Seu Balanço Diário</h2>
-            <p class="text-xs text-slate-400">Meta de déficit calórico controlado</p>
+            <h2 class="text-base font-bold text-white">Recuperação & Corrida</h2>
+            <p class="text-xs text-slate-400">Garmin Connect + Planilha Runna</p>
           </div>
-          <button onclick="openModal('voice')" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-gradient-to-r from-[#FF7A00] to-amber-500 hover:brightness-110 px-3.5 py-2 rounded-full shadow-lg shadow-orange-500/25 transition active:scale-95">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2m7 9v4m-4 0h8"/></svg>
-            <span>Registrar por Voz (IA)</span>
+          <button type="button" onclick="window.syncFromSheets(true)" class="px-3 py-1.5 rounded-full bg-[#0B0D10] border border-[#232833] text-[11px] font-semibold text-[#00D4FF] active:scale-95">
+            ↻ Atualizar
           </button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-          <!-- Donut Chart -->
-          <div class="sm:col-span-5 flex flex-col items-center justify-center relative">
-            <svg class="w-40 h-40 -rotate-90" viewBox="0 0 140 140">
-              <circle cx="70" cy="70" r="56" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="12" />
-              <circle id="kcal-ring" class="ring-progress" cx="70" cy="70" r="56" fill="none" stroke="url(#orangeGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="351.86" />
-              <defs>
-                <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#FF7A00" />
-                  <stop offset="100%" stop-color="#FFB347" />
-                </linearGradient>
-              </defs>
+        <div class="grid grid-cols-4 gap-2 text-center mb-3">
+          <div class="bg-[#0B0D10] border border-[#232833] rounded-2xl p-2.5">
+            <div class="text-[10px] font-semibold text-slate-400 uppercase">Sono</div>
+            <div id="val-sleep" class="text-lg font-extrabold text-[#00D4FF] mt-0.5">--</div>
+          </div>
+          <div class="bg-[#0B0D10] border border-[#232833] rounded-2xl p-2.5">
+            <div class="text-[10px] font-semibold text-slate-400 uppercase">Body Bat.</div>
+            <div id="val-bb" class="text-lg font-extrabold text-emerald-400 mt-0.5">--</div>
+          </div>
+          <div class="bg-[#0B0D10] border border-[#232833] rounded-2xl p-2.5">
+            <div class="text-[10px] font-semibold text-slate-400 uppercase">HRV</div>
+            <div id="val-hrv" class="text-lg font-extrabold text-white mt-0.5">--</div>
+          </div>
+          <div class="bg-[#0B0D10] border border-[#232833] rounded-2xl p-2.5">
+            <div class="text-[10px] font-semibold text-slate-400 uppercase">Passos</div>
+            <div id="val-steps" class="text-sm font-extrabold text-slate-200 mt-1">--</div>
+          </div>
+        </div>
+
+        <div class="px-3.5 py-2.5 rounded-2xl bg-[#0B0D10] border border-[#232833] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-[#00D4FF] shrink-0"></span>
+            <span id="val-runna" class="text-xs font-semibold text-slate-200 truncate">Runna: Aguardando sincronização</span>
+          </div>
+          <button type="button" onclick="window.switchTab('treino'); window.selectWorkout('corrida');" class="text-[11px] font-bold text-[#00D4FF] shrink-0">
+            Abrir →
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. CARD NUTRIÇÃO & MACROS -->
+      <div class="sport-card p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-base font-bold text-white">Nutrição & Macros</h2>
+            <p id="nutrition-goal-subtitle" class="text-xs text-slate-400">Meta Treino: 2.100 kcal</p>
+          </div>
+          <span id="kcal-badge-pct" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#FF6B00]/15 text-[#FF6B00] border border-[#FF6B00]/30">0%</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-4 items-center mb-4">
+          <!-- SVG Calorie Ring -->
+          <div class="col-span-5 flex items-center justify-center relative">
+            <svg class="w-32 h-32 -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#232833" stroke-width="10" />
+              <circle id="ring-kcal" class="ring-anim" cx="60" cy="60" r="48" fill="none" stroke="#FF6B00" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.59" stroke-dashoffset="301.59" />
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span id="kcal-remaining" class="text-2xl font-extrabold text-white tracking-tight">2.100</span>
-              <span id="kcal-remaining-label" class="text-[11px] font-medium text-slate-400">kcal restantes</span>
-              <span id="kcal-consumed-sub" class="text-[11px] text-orange-400 font-semibold mt-0.5">0 / 2100</span>
+              <span id="val-kcal-rem" class="text-xl font-extrabold text-white">2.100</span>
+              <span id="lbl-kcal-rem" class="text-[10px] font-medium text-slate-400">restantes</span>
+              <span id="val-kcal-sub" class="text-[10px] font-bold text-[#FF6B00] mt-0.5">0 / 2100</span>
             </div>
           </div>
 
-          <!-- Macros Progress Bars -->
-          <div class="sm:col-span-7 space-y-3.5">
-            <!-- Proteína -->
+          <!-- Macro Progress Bars -->
+          <div class="col-span-7 space-y-3">
+            <!-- Proteína (Meta 190g) -->
             <div>
               <div class="flex justify-between text-xs mb-1">
                 <span class="font-semibold text-slate-200">Proteína</span>
-                <span class="text-slate-400"><strong id="macro-p-val" class="text-white">0g</strong> / 190g</span>
+                <span class="text-slate-400"><strong id="val-prot" class="text-white">0g</strong> / 190g</span>
               </div>
-              <div class="h-2.5 w-full bg-white/5 rounded-full overflow-hidden">
-                <div id="macro-p-bar" class="h-full bg-gradient-to-r from-orange-500 to-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+              <div class="h-2 w-full bg-[#0B0D10] rounded-full overflow-hidden border border-[#232833]">
+                <div id="bar-prot" class="h-full bg-[#FF6B00] rounded-full transition-all duration-500" style="width: 0%"></div>
               </div>
             </div>
-            <!-- Carboidrato -->
+
+            <!-- Carboidratos (Meta 100g) -->
             <div>
               <div class="flex justify-between text-xs mb-1">
-                <span class="font-semibold text-slate-200">Carboidrato</span>
-                <span class="text-slate-400"><strong id="macro-c-val" class="text-white">0g</strong> / <span id="macro-c-goal">190g</span></span>
+                <span class="font-semibold text-slate-200">Carboidratos</span>
+                <span class="text-slate-400"><strong id="val-carb" class="text-white">0g</strong> / 100g</span>
               </div>
-              <div class="h-2.5 w-full bg-white/5 rounded-full overflow-hidden">
-                <div id="macro-c-bar" class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              <div class="h-2 w-full bg-[#0B0D10] rounded-full overflow-hidden border border-[#232833]">
+                <div id="bar-carb" class="h-full bg-[#00D4FF] rounded-full transition-all duration-500" style="width: 0%"></div>
               </div>
             </div>
-            <!-- Gordura -->
+
+            <!-- Gordura (Meta 65g) -->
             <div>
               <div class="flex justify-between text-xs mb-1">
                 <span class="font-semibold text-slate-200">Gordura</span>
-                <span class="text-slate-400"><strong id="macro-g-val" class="text-white">0g</strong> / 65g</span>
+                <span class="text-slate-400"><strong id="val-fat" class="text-white">0g</strong> / 65g</span>
               </div>
-              <div class="h-2.5 w-full bg-white/5 rounded-full overflow-hidden">
-                <div id="macro-g-bar" class="h-full bg-gradient-to-r from-yellow-400 to-lime-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+              <div class="h-2 w-full bg-[#0B0D10] rounded-full overflow-hidden border border-[#232833]">
+                <div id="bar-fat" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Primary Action Button -->
+        <button type="button" onclick="window.openMealModal('voice')" class="w-full py-3.5 px-4 rounded-2xl bg-[#FF6B00] hover:brightness-110 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-[#FF6B00]/25 transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2m7 9v4m-4 0h8"/>
+          </svg>
+          <span>Registrar Refeição (Voz / Manual)</span>
+        </button>
+
+        <!-- Today's Meals List -->
+        <div class="mt-4 pt-4 border-t border-[#232833]">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-bold text-slate-300">Refeições de Hoje</span>
+            <span id="meals-counter" class="text-[11px] text-slate-400">0 registros</span>
+          </div>
+          <div id="today-meals-container" class="space-y-2">
+            <!-- Rendered by JS -->
           </div>
         </div>
       </div>
 
-      <!-- Row 2: Water Glass + Garmin Recovery -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-        <!-- Animated Water Glass Card -->
-        <div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <h2 class="text-base font-bold text-white">Hidratação</h2>
-              <p class="text-xs text-slate-400">Meta diária: 4.000 ml</p>
-            </div>
-            <span id="water-pct" class="px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/20">0%</span>
-          </div>
-
-          <div class="flex items-center gap-5 my-2">
-            <!-- Interactive SVG Water Glass -->
-            <div class="relative w-24 h-32 shrink-0 flex items-center justify-center">
-              <svg viewBox="0 0 100 130" class="w-full h-full drop-shadow-[0_0_15px_rgba(0,210,255,0.25)]">
-                <defs>
-                  <clipPath id="glassClip">
-                    <path d="M16 14 L84 14 L75 116 C74.5 121 70 124 65 124 L35 124 C30 124 25.5 121 25 116 Z" />
-                  </clipPath>
-                  <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#00D2FF" />
-                    <stop offset="100%" stop-color="#0284C7" />
-                  </linearGradient>
-                </defs>
-                <!-- Glass Interior -->
-                <path d="M16 14 L84 14 L75 116 C74.5 121 70 124 65 124 L35 124 C30 124 25.5 121 25 116 Z" fill="rgba(255,255,255,0.04)" />
-                <!-- Animated Liquid -->
-                <g clip-path="url(#glassClip)">
-                  <g id="water-level" class="water-level-group" style="transform: translateY(115px);">
-                    <path class="water-wave-1" d="M0 10 Q 25 2, 50 10 T 100 10 T 150 10 T 200 10 L200 140 L0 140 Z" fill="url(#waterGrad)" />
-                    <path class="water-wave-2" d="M0 12 Q 25 19, 50 12 T 100 12 T 150 12 T 200 12 L200 140 L0 140 Z" fill="#38BDF8" />
-                  </g>
-                </g>
-                <!-- Glass Outline & Shine -->
-                <path d="M16 14 L84 14 L75 116 C74.5 121 70 124 65 124 L35 124 C30 124 25.5 121 25 116 Z" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.5" stroke-linejoin="round" />
-                <line x1="25" y1="24" x2="31" y2="108" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" />
-              </svg>
-            </div>
-
-            <div class="flex-1">
-              <div class="text-2xl font-extrabold text-white"><span id="water-ml">0</span> <span class="text-sm font-medium text-slate-400">ml</span></div>
-              <p id="water-rem" class="text-xs text-slate-400 mb-3">Faltam 4.000 ml</p>
-              <div class="grid grid-cols-2 gap-2">
-                <button onclick="addWater(300)" class="py-2 px-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/25 text-cyan-300 text-xs font-bold transition active:scale-95">
-                  +300 ml
-                </button>
-                <button onclick="addWater(500)" class="py-2 px-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition active:scale-95 shadow-lg shadow-cyan-500/20">
-                  +500 ml
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Garmin & Runna Recovery Card -->
-        <div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <h2 class="text-base font-bold text-white">Garmin & Runna</h2>
-              <p class="text-xs text-slate-400">Prontidão e treino de corrida</p>
-            </div>
-            <span id="garmin-date" class="text-[11px] font-medium text-slate-400 bg-white/5 px-2.5 py-1 rounded-full">Hoje</span>
-          </div>
-
-          <div class="flex items-center gap-4 my-1">
-            <!-- Sleep / Readiness Ring -->
-            <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
-              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="9" />
-                <circle id="sleep-ring" class="ring-progress" cx="50" cy="50" r="40" fill="none" stroke="#00D2FF" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="40" />
-              </svg>
-              <div class="absolute inset-0 flex flex-col items-center justify-center">
-                <span id="garmin-sleep" class="text-xl font-extrabold text-white">84</span>
-                <span class="text-[10px] text-cyan-300 font-semibold uppercase">Sono</span>
-              </div>
-            </div>
-
-            <!-- Badges -->
-            <div class="flex-1 grid grid-cols-2 gap-2">
-              <div class="bg-white/5 border border-white/5 rounded-2xl p-2.5">
-                <div class="text-[10px] text-slate-400 uppercase font-semibold">Body Battery</div>
-                <div id="garmin-bb" class="text-base font-bold text-emerald-400 mt-0.5">88%</div>
-              </div>
-              <div class="bg-white/5 border border-white/5 rounded-2xl p-2.5">
-                <div class="text-[10px] text-slate-400 uppercase font-semibold">HRV</div>
-                <div id="garmin-hrv" class="text-base font-bold text-cyan-300 mt-0.5">64 ms</div>
-              </div>
-              <div class="col-span-2 bg-white/5 border border-white/5 rounded-2xl px-3 py-2 flex items-center justify-between">
-                <span class="text-[11px] text-slate-400">Passos Ontem</span>
-                <span id="garmin-steps" class="text-xs font-bold text-white">9.420</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Runna Pill -->
-          <div class="mt-3 px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500/15 to-blue-600/15 border border-cyan-400/25 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
-              <span class="text-xs font-semibold text-cyan-200 truncate" id="runna-today">Runna: Corrida Leve 5 km</span>
-            </div>
-            <button onclick="switchTab('treino'); selectWorkout('corrida');" class="text-[11px] font-bold text-cyan-300 hover:underline shrink-0">Ver →</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Today's Logged Meals -->
-      <div class="glass-card rounded-3xl p-5">
+      <!-- 3. CARD HIDRATAÇÃO (COPO D'ÁGUA ANIMADO) -->
+      <div class="sport-card p-5">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="text-base font-bold text-white">Refeições de Hoje</h2>
-          <span id="meals-count" class="text-xs text-slate-400">0 registros</span>
+          <div>
+            <h2 class="text-base font-bold text-white">Hidratação</h2>
+            <p class="text-xs text-slate-400">Meta diária: 4.000 ml</p>
+          </div>
+          <span id="water-pct-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#00D4FF]/15 text-[#00D4FF] border border-[#00D4FF]/30">0%</span>
         </div>
-        <div id="meals-list" class="space-y-2.5">
-          <!-- Populated via JS -->
+
+        <div class="flex items-center gap-5">
+          <!-- Animated Water Glass SVG -->
+          <div class="w-24 h-32 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 100 130" class="w-full h-full">
+              <defs>
+                <clipPath id="cupClip">
+                  <path d="M16 14 L84 14 L75 116 C74.5 121 70 124 65 124 L35 124 C30 124 25.5 121 25 116 Z" />
+                </clipPath>
+                <linearGradient id="cyanLiquid" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#00D4FF" />
+                  <stop offset="100%" stop-color="#0284C7" />
+                </linearGradient>
+              </defs>
+              <path d="M16 14 L84 14 L75 116 C74.5 121 70 124 65 124 L35 124 C30 124 25.5 121 25 116 Z" fill="#0B0D10" />
+              <g clip-path="url(#cupClip)">
+                <g id="water-wave-group" class="water-fill-group" style="transform: translateY(115px);">
+                  <path class="water-wave-a" d="M0 10 Q 25 2, 50 10 T 100 10 T 150 10 T 200 10 L200 140 L0 140 Z" fill="url(#cyanLiquid)" />
+                  <path class="water-wave-b" d="M0 12 Q 25 19, 50 12 T 100 12 T 150 12 T 200 12 L200 140 L0 140 Z" fill="#38BDF8" />
+                </g>
+              </g>
+              <path d="M16 14 L84 14 L75 116 C74.5 121 70 124 65 124 L35 124 C30 124 25.5 121 25 116 Z" fill="none" stroke="#2F3646" stroke-width="2.5" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <div class="flex-1">
+            <div class="text-2xl font-extrabold text-white"><span id="val-water-ml">0</span> <span class="text-sm font-medium text-slate-400">ml</span></div>
+            <p id="val-water-rem" class="text-xs text-slate-400 mt-0.5 mb-3">Faltam 4.000 ml</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="window.addWater(300)" class="py-3 px-3 rounded-2xl bg-[#0B0D10] border border-[#00D4FF]/40 text-[#00D4FF] text-xs font-bold active:scale-95 transition">
+                +300 ml
+              </button>
+              <button type="button" onclick="window.addWater(500)" class="py-3 px-3 rounded-2xl bg-[#00D4FF] text-[#0B0D10] text-xs font-extrabold active:scale-95 transition shadow-lg shadow-[#00D4FF]/20">
+                +500 ml
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ==================== TAB 2: TREINO ==================== -->
-    <section id="tab-treino" class="tab-panel hidden space-y-4">
-      <header class="flex items-center justify-between">
-        <div>
-          <h1 class="text-2xl font-extrabold text-white">Treino & Anatomia</h1>
-          <p class="text-xs text-slate-400">Divisão ABCD + Corrida (Runna) + Futevôlei</p>
-        </div>
+    <section id="panel-treino" style="display: none;" class="space-y-4">
+      <header class="pt-1">
+        <h1 class="text-2xl font-extrabold text-white">Treino & Anatomia</h1>
+        <p class="text-xs text-slate-400 mt-0.5">Divisão ABCD + Corrida / Futevôlei</p>
       </header>
 
       <!-- Workout Selector Pills -->
-      <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar" id="workout-pills">
-        <button data-w="A" onclick="selectWorkout('A')" class="w-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-[#FF7A00] text-white shadow-lg shadow-orange-500/25">Treino A</button>
-        <button data-w="B" onclick="selectWorkout('B')" class="w-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-white/5 text-slate-300 border border-white/10">Treino B</button>
-        <button data-w="C" onclick="selectWorkout('C')" class="w-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-white/5 text-slate-300 border border-white/10">Treino C</button>
-        <button data-w="D" onclick="selectWorkout('D')" class="w-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-white/5 text-slate-300 border border-white/10">Treino D</button>
-        <button data-w="corrida" onclick="selectWorkout('corrida')" class="w-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-white/5 text-cyan-300 border border-cyan-500/25">Corrida (Runna)</button>
-        <button data-w="futevolei" onclick="selectWorkout('futevolei')" class="w-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-white/5 text-yellow-300 border border-yellow-500/25">Futevôlei</button>
+      <div class="flex gap-2 overflow-x-auto pb-1">
+        <button type="button" data-wk="A" onclick="window.selectWorkout('A')" class="wk-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-[#FF6B00] text-white">Treino A</button>
+        <button type="button" data-wk="B" onclick="window.selectWorkout('B')" class="wk-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-[#14171D] border border-[#232833] text-slate-300">Treino B</button>
+        <button type="button" data-wk="C" onclick="window.selectWorkout('C')" class="wk-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-[#14171D] border border-[#232833] text-slate-300">Treino C</button>
+        <button type="button" data-wk="D" onclick="window.selectWorkout('D')" class="wk-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-[#14171D] border border-[#232833] text-slate-300">Treino D</button>
+        <button type="button" data-wk="corrida" onclick="window.selectWorkout('corrida')" class="wk-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-[#14171D] border border-[#232833] text-[#00D4FF]">Corrida / Futevôlei</button>
       </div>
 
       <!-- Interactive Muscle Anatomy Card -->
-      <div class="glass-card rounded-3xl p-5">
+      <div class="sport-card p-5">
         <div class="flex items-center justify-between mb-3">
           <div>
-            <h2 id="workout-title" class="text-base font-bold text-white">Treino A — Peito, Tríceps e Abdômen</h2>
-            <p id="workout-subtitle" class="text-xs text-slate-400">Descanso: 90–120s compostos • 60s isoladores • RIR 1–2</p>
+            <h2 id="wk-title" class="text-base font-bold text-white">Treino A — Peito e Tríceps</h2>
+            <p id="wk-subtitle" class="text-xs text-slate-400">Foco em empurrar • 90–120s descanso</p>
           </div>
-          <span id="workout-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-500/15 text-orange-400 border border-orange-500/25">Musculação</span>
+          <span id="wk-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FF6B00]/15 text-[#FF6B00] border border-[#FF6B00]/30">ABCD</span>
         </div>
 
-        <!-- Front & Back Anatomical Silhouette SVG -->
-        <div class="grid grid-cols-2 gap-4 py-2 items-center justify-items-center bg-black/25 rounded-2xl border border-white/5">
+        <div class="grid grid-cols-2 gap-3 py-3 bg-[#0B0D10] rounded-2xl border border-[#232833] items-center justify-items-center">
           <!-- FRONT VIEW -->
           <div class="flex flex-col items-center">
-            <span class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold mb-1">Frente</span>
-            <svg viewBox="0 0 140 240" class="w-32 sm:w-36 h-auto">
-              <!-- Head & Neck -->
-              <circle cx="70" cy="22" r="13" class="muscle-part" />
-              <rect x="64" y="34" width="12" height="10" rx="3" class="muscle-part" />
-              <!-- Traps (Front) -->
-              <path data-muscle="traps" d="M52 44 L64 40 L76 40 L88 44 L80 50 L60 50 Z" class="muscle-part" />
-              <!-- Shoulders (Deltoids) -->
-              <ellipse data-muscle="shoulders" cx="44" cy="58" rx="10" ry="12" class="muscle-part" />
-              <ellipse data-muscle="shoulders" cx="96" cy="58" rx="10" ry="12" class="muscle-part" />
-              <!-- Chest (Pectorals) -->
-              <path data-muscle="chest" d="M50 52 L69 52 L69 75 C58 77 50 72 49 62 Z" class="muscle-part" />
-              <path data-muscle="chest" d="M90 52 L71 52 L71 75 C82 77 90 72 91 62 Z" class="muscle-part" />
-              <!-- Biceps -->
-              <rect data-muscle="biceps" x="34" y="70" width="12" height="28" rx="6" class="muscle-part" />
-              <rect data-muscle="biceps" x="94" y="70" width="12" height="28" rx="6" class="muscle-part" />
-              <!-- Forearms -->
-              <rect data-muscle="forearms" x="31" y="100" width="10" height="28" rx="5" class="muscle-part" />
-              <rect data-muscle="forearms" x="99" y="100" width="10" height="28" rx="5" class="muscle-part" />
-              <!-- Abs (6-pack) -->
-              <g data-muscle="abs">
-                <rect x="57" y="79" width="11" height="11" rx="3" class="muscle-part" data-muscle="abs" />
-                <rect x="72" y="79" width="11" height="11" rx="3" class="muscle-part" data-muscle="abs" />
-                <rect x="57" y="92" width="11" height="11" rx="3" class="muscle-part" data-muscle="abs" />
-                <rect x="72" y="92" width="11" height="11" rx="3" class="muscle-part" data-muscle="abs" />
-                <rect x="58" y="105" width="10" height="12" rx="3" class="muscle-part" data-muscle="abs" />
-                <rect x="72" y="105" width="10" height="12" rx="3" class="muscle-part" data-muscle="abs" />
-              </g>
-              <!-- Quads -->
-              <path data-muscle="quads" d="M51 124 L68 124 L66 176 L53 176 Z" class="muscle-part" />
-              <path data-muscle="quads" d="M72 124 L89 124 L87 176 L74 176 Z" class="muscle-part" />
-              <!-- Shins / Calves Front -->
-              <rect data-muscle="calves" x="54" y="180" width="11" height="44" rx="5" class="muscle-part" />
-              <rect data-muscle="calves" x="75" y="180" width="11" height="44" rx="5" class="muscle-part" />
+            <span class="text-[10px] uppercase tracking-wider text-slate-500 font-bold mb-1">Frente</span>
+            <svg viewBox="0 0 140 240" class="w-32 h-auto">
+              <circle cx="70" cy="22" r="13" class="muscle-zone" />
+              <rect x="64" y="34" width="12" height="10" rx="3" class="muscle-zone" />
+              <path data-m="traps" d="M52 44 L64 40 L76 40 L88 44 L80 50 L60 50 Z" class="muscle-zone" />
+              <ellipse data-m="shoulders" cx="44" cy="58" rx="10" ry="12" class="muscle-zone" />
+              <ellipse data-m="shoulders" cx="96" cy="58" rx="10" ry="12" class="muscle-zone" />
+              <path data-m="chest" d="M50 52 L69 52 L69 75 C58 77 50 72 49 62 Z" class="muscle-zone" />
+              <path data-m="chest" d="M90 52 L71 52 L71 75 C82 77 90 72 91 62 Z" class="muscle-zone" />
+              <rect data-m="biceps" x="34" y="70" width="12" height="28" rx="6" class="muscle-zone" />
+              <rect data-m="biceps" x="94" y="70" width="12" height="28" rx="6" class="muscle-zone" />
+              <rect data-m="forearms" x="31" y="100" width="10" height="28" rx="5" class="muscle-zone" />
+              <rect data-m="forearms" x="99" y="100" width="10" height="28" rx="5" class="muscle-zone" />
+              <rect data-m="abs" x="57" y="79" width="11" height="11" rx="3" class="muscle-zone" />
+              <rect data-m="abs" x="72" y="79" width="11" height="11" rx="3" class="muscle-zone" />
+              <rect data-m="abs" x="57" y="92" width="11" height="11" rx="3" class="muscle-zone" />
+              <rect data-m="abs" x="72" y="92" width="11" height="11" rx="3" class="muscle-zone" />
+              <rect data-m="abs" x="58" y="105" width="10" height="12" rx="3" class="muscle-zone" />
+              <rect data-m="abs" x="72" y="105" width="10" height="12" rx="3" class="muscle-zone" />
+              <path data-m="quads" d="M51 124 L68 124 L66 176 L53 176 Z" class="muscle-zone" />
+              <path data-m="quads" d="M72 124 L89 124 L87 176 L74 176 Z" class="muscle-zone" />
+              <rect data-m="calves" x="54" y="180" width="11" height="44" rx="5" class="muscle-zone" />
+              <rect data-m="calves" x="75" y="180" width="11" height="44" rx="5" class="muscle-zone" />
             </svg>
           </div>
 
           <!-- BACK VIEW -->
           <div class="flex flex-col items-center">
-            <span class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold mb-1">Costas</span>
-            <svg viewBox="0 0 140 240" class="w-32 sm:w-36 h-auto">
-              <!-- Head & Neck -->
-              <circle cx="70" cy="22" r="13" class="muscle-part" />
-              <!-- Traps (Back) -->
-              <path data-muscle="traps" d="M55 40 L85 40 L78 65 L62 65 Z" class="muscle-part" />
-              <!-- Rear Delts -->
-              <ellipse data-muscle="shoulders" cx="44" cy="58" rx="10" ry="11" class="muscle-part" />
-              <ellipse data-muscle="shoulders" cx="96" cy="58" rx="10" ry="11" class="muscle-part" />
-              <!-- Lats / Upper Back -->
-              <path data-muscle="back" d="M49 56 L62 66 L67 98 L54 92 Z" class="muscle-part" />
-              <path data-muscle="back" d="M91 56 L78 66 L73 98 L86 92 Z" class="muscle-part" />
-              <rect data-muscle="back" x="64" y="66" width="12" height="34" rx="4" class="muscle-part" />
-              <!-- Triceps -->
-              <rect data-muscle="triceps" x="34" y="70" width="12" height="28" rx="6" class="muscle-part" />
-              <rect data-muscle="triceps" x="94" y="70" width="12" height="28" rx="6" class="muscle-part" />
-              <!-- Forearms -->
-              <rect data-muscle="forearms" x="31" y="100" width="10" height="28" rx="5" class="muscle-part" />
-              <rect data-muscle="forearms" x="99" y="100" width="10" height="28" rx="5" class="muscle-part" />
-              <!-- Glutes -->
-              <ellipse data-muscle="glutes" cx="59" cy="118" rx="11" ry="12" class="muscle-part" />
-              <ellipse data-muscle="glutes" cx="81" cy="118" rx="11" ry="12" class="muscle-part" />
-              <!-- Hamstrings -->
-              <rect data-muscle="hamstrings" x="51" y="132" width="16" height="44" rx="7" class="muscle-part" />
-              <rect data-muscle="hamstrings" x="73" y="132" width="16" height="44" rx="7" class="muscle-part" />
-              <!-- Calves -->
-              <ellipse data-muscle="calves" cx="59" cy="198" rx="8" ry="18" class="muscle-part" />
-              <ellipse data-muscle="calves" cx="81" cy="198" rx="8" ry="18" class="muscle-part" />
+            <span class="text-[10px] uppercase tracking-wider text-slate-500 font-bold mb-1">Costas</span>
+            <svg viewBox="0 0 140 240" class="w-32 h-auto">
+              <circle cx="70" cy="22" r="13" class="muscle-zone" />
+              <path data-m="traps" d="M55 40 L85 40 L78 65 L62 65 Z" class="muscle-zone" />
+              <ellipse data-m="shoulders" cx="44" cy="58" rx="10" ry="11" class="muscle-zone" />
+              <ellipse data-m="shoulders" cx="96" cy="58" rx="10" ry="11" class="muscle-zone" />
+              <path data-m="back" d="M49 56 L62 66 L67 98 L54 92 Z" class="muscle-zone" />
+              <path data-m="back" d="M91 56 L78 66 L73 98 L86 92 Z" class="muscle-zone" />
+              <rect data-m="back" x="64" y="66" width="12" height="34" rx="4" class="muscle-zone" />
+              <rect data-m="triceps" x="34" y="70" width="12" height="28" rx="6" class="muscle-zone" />
+              <rect data-m="triceps" x="94" y="70" width="12" height="28" rx="6" class="muscle-zone" />
+              <rect data-m="forearms" x="31" y="100" width="10" height="28" rx="5" class="muscle-zone" />
+              <rect data-m="forearms" x="99" y="100" width="10" height="28" rx="5" class="muscle-zone" />
+              <ellipse data-m="glutes" cx="59" cy="118" rx="11" ry="12" class="muscle-zone" />
+              <ellipse data-m="glutes" cx="81" cy="118" rx="11" ry="12" class="muscle-zone" />
+              <rect data-m="hamstrings" x="51" y="132" width="16" height="44" rx="7" class="muscle-zone" />
+              <rect data-m="hamstrings" x="73" y="132" width="16" height="44" rx="7" class="muscle-zone" />
+              <ellipse data-m="calves" cx="59" cy="198" rx="8" ry="18" class="muscle-zone" />
+              <ellipse data-m="calves" cx="81" cy="198" rx="8" ry="18" class="muscle-zone" />
             </svg>
           </div>
         </div>
       </div>
 
-      <!-- Exercise Checklist -->
-      <div class="glass-card rounded-3xl p-5">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-sm font-bold text-white">Checklist de Exercícios</h3>
-          <span id="exercise-progress" class="text-xs font-semibold text-orange-400">0 / 6</span>
+      <!-- Exercise List & Complete Button -->
+      <div class="sport-card p-5">
+        <h3 class="text-sm font-bold text-white mb-3">Exercícios Prescritos</h3>
+        <div id="wk-exercises-list" class="space-y-2 mb-4">
+          <!-- Rendered by JS -->
         </div>
-        <div id="exercise-list" class="space-y-2.5">
-          <!-- Populated via JS -->
-        </div>
-
-        <button onclick="completeSelectedWorkout()" class="mt-5 w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#FF7A00] to-amber-500 hover:brightness-110 text-white font-bold text-sm shadow-xl shadow-orange-500/25 transition active:scale-[0.99] flex items-center justify-center gap-2">
-          <span>✓</span>
-          <span>Concluir Treino e Salvar no Histórico</span>
+        <button type="button" onclick="window.logWorkout()" class="w-full py-3.5 px-4 rounded-2xl bg-[#FF6B00] hover:brightness-110 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-[#FF6B00]/25 transition">
+          ✓ Marcar Treino Concluído
         </button>
       </div>
     </section>
 
     <!-- ==================== TAB 3: CALENDÁRIO ==================== -->
-    <section id="tab-calendario" class="tab-panel hidden space-y-4">
-      <header>
-        <h1 class="text-2xl font-extrabold text-white">Consistência & Mapa Anual</h1>
-        <p class="text-xs text-slate-400">Acompanhe sua sequência e o volume do projeto 180D</p>
+    <section id="panel-calendario" style="display: none;" class="space-y-4">
+      <header class="pt-1">
+        <h1 class="text-2xl font-extrabold text-white">Consistência Anual</h1>
+        <p class="text-xs text-slate-400 mt-0.5">Mapa de calor estilo GitHub Contributions</p>
       </header>
 
-      <!-- KPI Cards -->
-      <div class="grid grid-cols-2 gap-3.5">
-        <div class="rounded-3xl p-4 bg-[#EAB308] text-slate-950 shadow-xl shadow-yellow-500/15">
-          <div class="text-xs font-bold uppercase tracking-wider opacity-80">Dias Ativos</div>
-          <div id="kpi-active-days" class="text-3xl font-extrabold mt-1">0</div>
-          <div class="text-[11px] font-semibold mt-1 opacity-80">Projeto 180D</div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="sport-card p-4">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Dias Ativos</div>
+          <div id="stat-active-days" class="text-3xl font-extrabold text-[#FF6B00] mt-1">0</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Registrados no histórico</div>
         </div>
-        <div class="glass-card rounded-3xl p-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Sequência (Streak)</div>
+        <div class="sport-card p-4">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Sequência Atual</div>
           <div class="flex items-baseline gap-1.5 mt-1">
-            <span id="kpi-streak" class="text-3xl font-extrabold text-white">0</span>
-            <span class="text-xs font-semibold text-lime-300">dias</span>
+            <span id="stat-streak-days" class="text-3xl font-extrabold text-[#00D4FF]">0</span>
+            <span class="text-xs font-semibold text-slate-400">dias</span>
           </div>
-          <div class="text-[11px] text-slate-400 mt-1">Mantenha a chama acesa</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Foco nos 180 dias</div>
         </div>
       </div>
 
-      <!-- Monthly Calendar -->
-      <div class="glass-card rounded-3xl p-5">
-        <div class="flex items-center justify-between mb-4">
-          <h2 id="cal-month-title" class="text-base font-bold text-white capitalize">Mês Atual</h2>
-          <span class="text-[11px] text-slate-400">Toque em um dia para detalhes</span>
-        </div>
-        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-slate-500 mb-2">
-          <div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div><div>Dom</div>
-        </div>
-        <div id="monthly-calendar-grid" class="grid grid-cols-7 gap-2 text-center">
-          <!-- Populated via JS -->
-        </div>
-      </div>
-
-      <!-- 180-Day / Annual GitHub-style Heatmap -->
-      <div class="glass-card rounded-3xl p-5">
+      <div class="sport-card p-5">
         <div class="flex items-center justify-between mb-3">
-          <div>
-            <h2 class="text-base font-bold text-white">Mapa de Calor (180 Dias)</h2>
-            <p class="text-xs text-slate-400">Visão completa da sua jornada híbrida</p>
-          </div>
+          <h2 class="text-base font-bold text-white">Mapa de Calor (365 Dias)</h2>
+          <span class="text-[11px] text-slate-400">Deslize →</span>
         </div>
 
         <div class="overflow-x-auto pb-2">
-          <div id="heatmap-grid" class="grid grid-rows-7 grid-flow-col gap-1.5 w-max">
-            <!-- Populated via JS -->
+          <div id="annual-heatmap" class="grid grid-rows-7 grid-flow-col gap-1.5 w-max">
+            <!-- Rendered by JS -->
           </div>
         </div>
 
-        <!-- Legend -->
-        <div class="flex flex-wrap items-center gap-3 mt-3 pt-3 border-t border-white/5 text-[11px] text-slate-400">
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-white/10"></span> Descanso</span>
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#FF7A00]"></span> Musculação</span>
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#00D2FF]"></span> Corrida</span>
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#EAB308]"></span> Futevôlei</span>
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#10B981]"></span> Combo Híbrido</span>
+        <div class="flex flex-wrap items-center gap-3 mt-3 pt-3 border-t border-[#232833] text-[11px] text-slate-400">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#1E232E]"></span> Descanso</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#FF6B00]"></span> Musculação</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#00D4FF]"></span> Corrida</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-400"></span> Híbrido</span>
         </div>
       </div>
     </section>
 
     <!-- ==================== TAB 4: CONFIG ==================== -->
-    <section id="tab-config" class="tab-panel hidden space-y-4">
-      <header>
+    <section id="panel-config" style="display: none;" class="space-y-4">
+      <header class="pt-1">
         <h1 class="text-2xl font-extrabold text-white">Configurações & Sync</h1>
-        <p class="text-xs text-slate-400">Conecte sua planilha Google Sheets (Apps Script)</p>
+        <p class="text-xs text-slate-400 mt-0.5">Conexão com Google Sheets & Apps Script</p>
       </header>
 
-      <div class="glass-card rounded-3xl p-5 space-y-4">
+      <div class="sport-card p-5 space-y-4">
         <div>
-          <label for="api-url-input" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">URL do Google Apps Script (/exec)</label>
-          <input id="api-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 transition" />
-          <p class="text-[11px] text-slate-400 mt-1.5">Cole aqui a URL gerada na Fase 1. Todos os registros de água, refeições e treinos serão sincronizados automaticamente.</p>
+          <label for="input-script-url" class="block text-xs font-bold uppercase text-slate-300 mb-2">URL do Google Apps Script (/exec)</label>
+          <input id="input-script-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-4 py-3 rounded-2xl bg-[#0B0D10] border border-[#232833] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#FF6B00]" />
+          <p class="text-[11px] text-slate-400 mt-1.5">Salva localmente no iPhone para enviar água, refeições por voz/manual e treinos.</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button onclick="saveApiUrl()" class="py-3 px-4 rounded-2xl bg-[#FF7A00] hover:brightness-110 text-white font-bold text-sm transition shadow-lg shadow-orange-500/20">
+        <div class="grid grid-cols-1 gap-2.5">
+          <button type="button" onclick="window.saveScriptUrl()" class="w-full py-3.5 px-4 rounded-2xl bg-[#FF6B00] text-white font-bold text-sm shadow-lg shadow-[#FF6B00]/20 active:scale-[0.99]">
             Salvar URL e Conectar
           </button>
-          <button onclick="syncFromSheet(true)" class="py-3 px-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-sm transition">
+          <button type="button" onclick="window.syncFromSheets(true)" class="w-full py-3.5 px-4 rounded-2xl bg-[#0B0D10] border border-[#232833] text-[#00D4FF] font-bold text-sm active:scale-[0.99]">
             ↻ Sincronizar Agora
           </button>
         </div>
       </div>
 
-      <div class="glass-card rounded-3xl p-5 space-y-3">
+      <div class="sport-card p-5 space-y-2.5">
         <h2 class="text-sm font-bold text-white">Metas do Projeto 180D</h2>
-        <div class="flex items-center justify-between text-xs py-2 border-b border-white/5">
-          <span class="text-slate-400">Dia de Treino</span>
-          <span class="font-semibold text-white">2.100 kcal • 190P / 190C / 65G</span>
+        <div class="flex justify-between text-xs py-2 border-b border-[#232833]">
+          <span class="text-slate-400">Calorias (Dia de Treino)</span>
+          <span class="font-bold text-white">2.100 kcal</span>
         </div>
-        <div class="flex items-center justify-between text-xs py-2 border-b border-white/5">
-          <span class="text-slate-400">Dia de Descanso</span>
-          <span class="font-semibold text-white">1.850 kcal • 190P / 130C / 65G</span>
+        <div class="flex justify-between text-xs py-2 border-b border-[#232833]">
+          <span class="text-slate-400">Calorias (Dia de Descanso)</span>
+          <span class="font-bold text-white">1.850 kcal</span>
         </div>
-        <div class="flex items-center justify-between text-xs py-2">
-          <span class="text-slate-400">Meta de Água</span>
-          <span class="font-semibold text-cyan-300">4.000 ml / dia</span>
+        <div class="flex justify-between text-xs py-2 border-b border-[#232833]">
+          <span class="text-slate-400">Macros Diários</span>
+          <span class="font-bold text-white">190g P • 100g C • 65g G</span>
+        </div>
+        <div class="flex justify-between text-xs py-2">
+          <span class="text-slate-400">Hidratação</span>
+          <span class="font-bold text-[#00D4FF]">4.000 ml / dia</span>
         </div>
       </div>
 
-      <div class="glass-card rounded-3xl p-5 flex items-center justify-between">
+      <div class="sport-card p-5 flex items-center justify-between gap-3">
         <div>
-          <h3 class="text-sm font-bold text-white">Limpar cache local</h3>
-          <p class="text-xs text-slate-400">Restaura os dados de demonstração no navegador</p>
+          <h3 class="text-sm font-bold text-white">Resetar Dados Locais</h3>
+          <p class="text-xs text-slate-400">Limpa cache local do navegador</p>
         </div>
-        <button onclick="resetLocalData()" class="px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-300 text-xs font-bold transition">
+        <button type="button" onclick="window.resetLocalData()" class="px-4 py-2.5 rounded-xl bg-red-500/15 border border-red-500/35 text-red-400 text-xs font-bold shrink-0">
           Resetar
         </button>
       </div>
     </section>
+
   </main>
 
-  <!-- ==================== FLOATING BOTTOM DOCK ==================== -->
-  <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md">
-    <div class="glass-dock rounded-full px-3 py-2 flex items-center justify-between relative">
-      <button onclick="switchTab('hoje')" data-tab="hoje" class="nav-btn flex flex-col items-center justify-center w-14 py-1 text-orange-400 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-        <span class="text-[10px] font-semibold mt-0.5">Hoje</span>
+  <!-- ==================== FIXED BOTTOM NAVIGATION BAR ==================== -->
+  <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-[500px]">
+    <div class="bottom-dock rounded-full px-3 py-2 flex items-center justify-between">
+      <button type="button" data-nav="hoje" onclick="window.switchTab('hoje')" class="nav-item flex flex-col items-center justify-center w-14 py-1 text-[#FF6B00]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Hoje</span>
       </button>
 
-      <button onclick="switchTab('treino')" data-tab="treino" class="nav-btn flex flex-col items-center justify-center w-14 py-1 text-slate-400 hover:text-white transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-        <span class="text-[10px] font-semibold mt-0.5">Treino</span>
+      <button type="button" data-nav="treino" onclick="window.switchTab('treino')" class="nav-item flex flex-col items-center justify-center w-14 py-1 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Treino</span>
       </button>
 
       <!-- Central Floating '+' Button -->
-      <button onclick="openModal('voice')" aria-label="Registro Rápido" class="-mt-7 w-14 h-14 rounded-full bg-gradient-to-tr from-[#FF7A00] to-amber-400 text-white flex items-center justify-center shadow-[0_8px_25px_rgba(255,122,0,0.55)] border-4 border-[#0A0D14] hover:scale-105 active:scale-95 transition">
+      <button type="button" onclick="window.openMealModal('voice')" aria-label="Registrar Refeição" class="-mt-7 w-14 h-14 rounded-full bg-[#FF6B00] text-white flex items-center justify-center shadow-[0_8px_24px_rgba(255,107,0,0.55)] border-4 border-[#0B0D10] active:scale-95 transition">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
       </button>
 
-      <button onclick="switchTab('calendario')" data-tab="calendario" class="nav-btn flex flex-col items-center justify-center w-14 py-1 text-slate-400 hover:text-white transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        <span class="text-[10px] font-semibold mt-0.5">Calendário</span>
+      <button type="button" data-nav="calendario" onclick="window.switchTab('calendario')" class="nav-item flex flex-col items-center justify-center w-14 py-1 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Calendário</span>
       </button>
 
-      <button onclick="switchTab('config')" data-tab="config" class="nav-btn flex flex-col items-center justify-center w-14 py-1 text-slate-400 hover:text-white transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        <span class="text-[10px] font-semibold mt-0.5">Config</span>
+      <button type="button" data-nav="config" onclick="window.switchTab('config')" class="nav-item flex flex-col items-center justify-center w-14 py-1 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Config</span>
       </button>
     </div>
   </nav>
 
-  <!-- ==================== QUICK-ACTION MODAL ==================== -->
-  <div id="quick-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="glass-dock w-full max-w-md rounded-3xl p-5 border border-white/15 animate-[fadeIn_0.2s_ease-out]">
+  <!-- ==================== MEAL MODAL (STRICT DISPLAY: NONE WHEN CLOSED) ==================== -->
+  <div id="meal-modal" style="display: none;" class="fixed inset-0 z-50 items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="sport-card w-full max-w-[480px] p-5 border border-[#2F3646] max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-white">Registro Rápido</h3>
-        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-300">✕</button>
+        <h3 class="text-lg font-extrabold text-white">Registrar Refeição</h3>
+        <button type="button" onclick="window.closeMealModal()" class="w-9 h-9 rounded-full bg-[#0B0D10] border border-[#232833] text-slate-300 font-bold flex items-center justify-center">✕</button>
       </div>
 
-      <!-- Modal Type Switcher (2 Abas Internas) -->
-      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/40 border border-white/5 mb-4">
-        <button id="m-tab-voice" onclick="switchModalTab('voice')" class="py-2 rounded-xl text-xs font-bold bg-[#FF7A00] text-white transition">🎙️ Voz / IA (Gemini)</button>
-        <button id="m-tab-manual" onclick="switchModalTab('manual')" class="py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">✏️ Manual</button>
+      <!-- Modal Tabs -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#0B0D10] border border-[#232833] mb-4">
+        <button type="button" id="modal-btn-voice" onclick="window.switchModalSubtab('voice')" class="py-2.5 rounded-xl text-xs font-bold bg-[#FF6B00] text-white">
+          🎙️ Voz / IA (Gemini)
+        </button>
+        <button type="button" id="modal-btn-manual" onclick="window.switchModalSubtab('manual')" class="py-2.5 rounded-xl text-xs font-bold text-slate-400">
+          ✏️ Manual
+        </button>
       </div>
 
-      <!-- Tab 1: Voz / IA (Gemini) -->
-      <div id="form-voice" class="space-y-4">
-        <div class="flex flex-col items-center justify-center py-2">
-          <button id="mic-btn" type="button" onclick="toggleVoiceRecording()" class="w-20 h-20 rounded-full bg-gradient-to-tr from-[#FF7A00] to-amber-400 text-white flex items-center justify-center shadow-[0_0_25px_rgba(255,122,0,0.45)] transition active:scale-95">
-            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <!-- SUBTAB 1: VOZ / IA (GEMINI) -->
+      <div id="modal-sub-voice" style="display: block;" class="space-y-3.5">
+        <div>
+          <label for="voice-meal-type" class="block text-[11px] font-bold text-slate-400 mb-1">Tipo de Refeição</label>
+          <select id="voice-meal-type" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D10] border border-[#232833] text-sm text-white focus:outline-none focus:border-[#FF6B00]">
+            <option value="Café da Manhã">Café da Manhã</option>
+            <option value="Almoço" selected>Almoço</option>
+            <option value="Lanche">Lanche</option>
+            <option value="Jantar">Jantar</option>
+            <option value="Ceia">Ceia</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col items-center justify-center py-2 bg-[#0B0D10] rounded-2xl border border-[#232833]">
+          <button type="button" id="btn-mic-toggle" onclick="window.toggleMic()" class="w-16 h-16 rounded-full bg-[#FF6B00] text-white flex items-center justify-center shadow-lg shadow-[#FF6B00]/30 active:scale-95 transition">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2m7 9v4m-4 0h8"/>
             </svg>
           </button>
-          <p id="mic-status" class="text-xs font-medium text-slate-400 mt-3 text-center">Toque no microfone e fale o que você comeu</p>
+          <p id="mic-status-label" class="text-[11px] font-medium text-slate-400 mt-2.5 px-3 text-center">
+            Toque no microfone para falar (ou use o ditado do teclado iOS abaixo)
+          </p>
         </div>
 
         <div>
-          <label for="voice-transcript" class="block text-[11px] font-semibold text-slate-400 mb-1">Transcrição (editável ou use o ditado do teclado)</label>
-          <textarea id="voice-transcript" rows="3" placeholder="Ex: Almocei 220g de frango grelhado, 180g de arroz branco, 100g de feijão e 1 colher de azeite" class="w-full px-3.5 py-2.5 rounded-2xl bg-black/40 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 transition resize-none"></textarea>
+          <label for="voice-food-text" class="block text-[11px] font-bold text-slate-400 mb-1">O que você comeu?</label>
+          <textarea id="voice-food-text" rows="3" placeholder="Ex: 200g de frango grelhado, 120g de arroz branco, 80g de feijão e 1 YoPRO" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#0B0D10] border border-[#232833] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#FF6B00] resize-none"></textarea>
         </div>
 
-        <button id="btn-ai-submit" type="button" onclick="analyzeMealWithAI()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#FF7A00] to-amber-500 hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition active:scale-[0.99] flex items-center justify-center gap-2">
-          <span>✨ Calcular e Salvar com IA</span>
+        <button type="button" id="btn-submit-voice" onclick="window.submitVoiceMeal()" class="w-full py-3.5 px-4 rounded-2xl bg-[#FF6B00] hover:brightness-110 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-[#FF6B00]/25 transition">
+          ✨ Analisar e Salvar com IA
         </button>
       </div>
 
-      <!-- Tab 2: Manual -->
-      <form id="form-manual" onsubmit="handleMealSubmit(event)" class="hidden space-y-3">
+      <!-- SUBTAB 2: MANUAL -->
+      <div id="modal-sub-manual" style="display: none;" class="space-y-3">
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Tipo</label>
-            <select id="meal-type" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-orange-500">
+            <label for="man-type" class="block text-[11px] font-bold text-slate-400 mb-1">Tipo</label>
+            <select id="man-type" class="w-full px-3 py-2.5 rounded-xl bg-[#0B0D10] border border-[#232833] text-sm text-white focus:outline-none focus:border-[#FF6B00]">
               <option value="Café da Manhã">Café da Manhã</option>
               <option value="Almoço" selected>Almoço</option>
               <option value="Lanche">Lanche</option>
@@ -668,755 +636,800 @@
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Calorias (kcal)</label>
-            <input id="meal-kcal" required type="number" min="0" placeholder="670" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:outline-none focus:border-orange-500" />
+            <label for="man-kcal" class="block text-[11px] font-bold text-slate-400 mb-1">Calorias (kcal)</label>
+            <input id="man-kcal" type="number" inputmode="numeric" placeholder="550" class="w-full px-3 py-2.5 rounded-xl bg-[#0B0D10] border border-[#232833] text-sm text-white focus:outline-none focus:border-[#FF6B00]" />
           </div>
         </div>
+
         <div>
-          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Descrição</label>
-          <input id="meal-desc" required type="text" placeholder="Ex: 220g frango + 200g arroz + 100g feijão" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:outline-none focus:border-orange-500" />
+          <label for="man-desc" class="block text-[11px] font-bold text-slate-400 mb-1">Descrição</label>
+          <input id="man-desc" type="text" placeholder="Ex: 200g frango + 120g arroz" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D10] border border-[#232833] text-sm text-white focus:outline-none focus:border-[#FF6B00]" />
         </div>
+
         <div class="grid grid-cols-3 gap-2">
           <div>
-            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Proteína (g)</label>
-            <input id="meal-p" required type="number" min="0" placeholder="70" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:outline-none focus:border-orange-500" />
+            <label for="man-prot" class="block text-[11px] font-bold text-slate-400 mb-1">Proteína (g)</label>
+            <input id="man-prot" type="number" inputmode="numeric" placeholder="62" class="w-full px-3 py-2.5 rounded-xl bg-[#0B0D10] border border-[#232833] text-sm text-white focus:outline-none focus:border-[#FF6B00]" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Carbo (g)</label>
-            <input id="meal-c" required type="number" min="0" placeholder="70" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:outline-none focus:border-orange-500" />
+            <label for="man-carb" class="block text-[11px] font-bold text-slate-400 mb-1">Carbo (g)</label>
+            <input id="man-carb" type="number" inputmode="numeric" placeholder="35" class="w-full px-3 py-2.5 rounded-xl bg-[#0B0D10] border border-[#232833] text-sm text-white focus:outline-none focus:border-[#FF6B00]" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Gordura (g)</label>
-            <input id="meal-g" required type="number" min="0" placeholder="12" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:outline-none focus:border-orange-500" />
+            <label for="man-fat" class="block text-[11px] font-bold text-slate-400 mb-1">Gordura (g)</label>
+            <input id="man-fat" type="number" inputmode="numeric" placeholder="10" class="w-full px-3 py-2.5 rounded-xl bg-[#0B0D10] border border-[#232833] text-sm text-white focus:outline-none focus:border-[#FF6B00]" />
           </div>
         </div>
-        <button type="submit" class="w-full py-3 rounded-2xl bg-[#FF7A00] hover:brightness-110 text-white font-bold text-sm transition mt-2">
+
+        <button type="button" onclick="window.saveManualMeal()" class="w-full py-3.5 px-4 rounded-2xl bg-[#FF6B00] hover:brightness-110 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-[#FF6B00]/25 transition mt-1">
           Salvar Refeição
         </button>
-      </form>
+      </div>
     </div>
   </div>
 
+  <!-- ==================== STANDARD SCRIPT (NO TYPE="MODULE", ALL GLOBAL ON WINDOW) ==================== -->
   <script>
-    // =========================================================================
-    // CONFIGURAÇÃO DA API (Cole sua URL do Google Apps Script abaixo ou na aba Config)
-    // =========================================================================
-    const DEFAULT_API_URL = "";
+    (function () {
+      var STORAGE_KEY = 'central_atleta_180d_v2';
+      var URL_STORAGE_KEY = 'central_atleta_script_url';
 
-    // =========================================================================
-    // FICHAS DE TREINO (Plano ABCD + Corrida + Futevôlei)
-    // =========================================================================
-    const WORKOUTS = {
-      A: {
-        title: "Treino A — Peito, Tríceps e Abdômen",
-        subtitle: "Descanso: 90–120s compostos • 60s isoladores • RIR 1–2",
-        badge: "Musculação",
-        modality: "Musculação",
-        primaryMuscles: ["chest", "triceps", "abs"],
-        secondaryMuscles: ["shoulders"],
-        isCardio: false,
-        exercises: [
-          { name: "Supino inclinado com halteres", sets: "4x 8–10" },
-          { name: "Supino reto (barra ou máquina)", sets: "4x 8–10" },
-          { name: "Crucifixo máquina (Peck Deck) ou crossover", sets: "3x 12–15" },
-          { name: "Tríceps corda na polia", sets: "4x 10–12" },
-          { name: "Tríceps francês (halter ou polia)", sets: "3x 10–12" },
-          { name: "Abdômen: Cable Crunch na polia alta", sets: "4x 12–15" }
-        ]
-      },
-      B: {
-        title: "Treino B — Costas, Bíceps e Abdômen",
-        subtitle: "Descanso: 90–120s compostos • 60s isoladores • RIR 1–2",
-        badge: "Musculação",
-        modality: "Musculação",
-        primaryMuscles: ["back", "biceps", "abs"],
-        secondaryMuscles: ["forearms", "traps"],
-        isCardio: false,
-        exercises: [
-          { name: "Puxada alta (frente, pegada aberta)", sets: "4x 8–10" },
-          { name: "Remada curvada ou máquina (pegada neutra)", sets: "4x 8–10" },
-          { name: "Remada unilateral com halter (serrote)", sets: "3x 10–12" },
-          { name: "Rosca direta com barra W", sets: "4x 8–10" },
-          { name: "Rosca martelo com halteres", sets: "3x 10–12" },
-          { name: "Abdômen: Elevação de pernas na barra/paralela", sets: "4x 10–15" }
-        ]
-      },
-      C: {
-        title: "Treino C — Pernas, Panturrilha e Abdômen",
-        subtitle: "Foco em força e potência para corrida e impulsão",
-        badge: "Musculação",
-        modality: "Musculação",
-        primaryMuscles: ["quads", "hamstrings", "glutes", "calves", "abs"],
-        secondaryMuscles: [],
-        isCardio: false,
-        exercises: [
-          { name: "Agachamento livre ou hack machine", sets: "4x 6–8" },
-          { name: "Leg Press 45°", sets: "4x 10–12" },
-          { name: "Stiff com barra ou halteres", sets: "4x 8–10" },
-          { name: "Cadeira extensora", sets: "3x 12–15" },
-          { name: "Mesa flexora", sets: "3x 12–15" },
-          { name: "Panturrilha em pé na máquina", sets: "4x 12–15" },
-          { name: "Abdômen: Roda abdominal ou prancha c/ carga", sets: "4x 10–12" }
-        ]
-      },
-      D: {
-        title: "Treino D — Ombros, Trapézio e Abdômen",
-        subtitle: "Estabilidade, volume lateral e core rotacional",
-        badge: "Musculação",
-        modality: "Musculação",
-        primaryMuscles: ["shoulders", "traps", "abs"],
-        secondaryMuscles: ["triceps"],
-        isCardio: false,
-        exercises: [
-          { name: "Desenvolvimento com halteres sentado", sets: "4x 8–10" },
-          { name: "Elevação lateral (halter ou polia)", sets: "4x 12–15" },
-          { name: "Crucifixo inverso (posterior de ombro)", sets: "4x 12–15" },
-          { name: "Encolhimento com halteres (trapézio)", sets: "3x 12–15" },
-          { name: "Abdômen: Rotação de tronco na polia", sets: "3x 12 cada lado" }
-        ]
-      },
-      corrida: {
-        title: "Corrida — Planilha Runna (Meta 10 km)",
-        subtitle: "Sincronizado automaticamente com Garmin & Runna",
-        badge: "Cardio / Runna",
-        modality: "Corrida",
-        primaryMuscles: ["quads", "hamstrings", "calves", "glutes"],
-        secondaryMuscles: ["abs"],
-        isCardio: true,
-        exercises: [
-          { name: "Aquecimento + mobilidade de tornozelo/quadril", sets: "5–8 min" },
-          { name: "Sessão principal do Runna (ver relógio Garmin)", sets: "Conforme plano" },
-          { name: "Desaquecimento + alongamento leve", sets: "5 min" }
-        ]
-      },
-      futevolei: {
-        title: "Futevôlei — Agilidade & Condicionamento",
-        subtitle: "Sessão na areia • Alto gasto calórico e potência",
-        badge: "Esporte",
-        modality: "Futevôlei",
-        primaryMuscles: ["quads", "calves", "glutes", "abs"],
-        secondaryMuscles: ["hamstrings", "shoulders"],
-        isCardio: true,
-        exercises: [
-          { name: "Aquecimento articular e deslocamento na areia", sets: "10 min" },
-          { name: "Treino técnico / jogos de futevôlei", sets: "60–90 min" },
-          { name: "Hidratação reforçada (+500 ml extra)", sets: "Pós-jogo" }
-        ]
-      }
-    };
-
-    // =========================================================================
-    // ESTADO DA APLICAÇÃO
-    // =========================================================================
-    const todayISO = new Date().toISOString().split('T')[0];
-
-    function getDefaultState() {
-      // Gera histórico realista dos últimos 18 dias para visualização imediata
-      const sampleWorkouts = [];
-      const types = [
-        { Modalidade: "Musculação", Ficha_ou_Tipo: "Treino A" },
-        { Modalidade: "Corrida", Ficha_ou_Tipo: "Runna 5km" },
-        { Modalidade: "Musculação", Ficha_ou_Tipo: "Treino B" },
-        { Modalidade: "Futevôlei", Ficha_ou_Tipo: "Manhã" },
-        { Modalidade: "Musculação", Ficha_ou_Tipo: "Treino C" }
-      ];
-      for (let i = 14; i >= 1; i--) {
-        if (i % 4 === 0) continue; // dia de descanso
-        const d = new Date();
-        d.setDate(d.getDate() - i);
-        const iso = d.toISOString().split('T')[0];
-        const t = types[i % types.length];
-        sampleWorkouts.push({ Data: iso, Modalidade: t.Modalidade, Ficha_ou_Tipo: t.Ficha_ou_Tipo, Detalhes_Cargas: "Concluído", Concluido: "Sim" });
-        if (i % 3 === 0) {
-          sampleWorkouts.push({ Data: iso, Modalidade: "Corrida", Ficha_ou_Tipo: "Runna Leve", Detalhes_Cargas: "5 km", Concluido: "Sim" });
-        }
-      }
-
-      return {
-        apiUrl: localStorage.getItem('atleta_api_url') || DEFAULT_API_URL,
-        dayType: 'treino', // 'treino' (2100) | 'descanso' (1850)
-        selectedWorkout: 'A',
-        checkedExercises: {},
-        garmin: {
-          Data: todayISO,
-          Sleep_Score: 84,
-          Body_Battery: 88,
-          HRV: 64,
-          Passos_Ontem: 9420,
-          Treino_Runna_Hoje: "Corrida Leve 5 km • Z2"
+      var WORKOUT_PLANS = {
+        A: {
+          title: 'Treino A — Peito e Tríceps',
+          subtitle: 'Foco em empurrar • 90–120s descanso',
+          badge: 'Musculação A',
+          modality: 'Musculação',
+          primary: ['chest', 'triceps'],
+          secondary: ['shoulders', 'abs'],
+          isCardio: false,
+          exercises: [
+            'Supino inclinado com halteres — 4x 8–10',
+            'Supino reto (barra ou máquina) — 4x 8–10',
+            'Crucifixo máquina (Peck Deck) — 3x 12–15',
+            'Tríceps corda na polia — 4x 10–12',
+            'Tríceps francês na polia — 3x 10–12'
+          ]
         },
-        alimentacao: [
-          { Data: todayISO, Hora: "08:00", Tipo: "Refeição", Descricao: "Café: 3 ovos + 2 pães integrais + 1 banana", Kcal: 450, Proteina_g: 24, Carbo_g: 50, Gordura_g: 17, Agua_ml: 0 },
-          { Data: todayISO, Hora: "09:30", Tipo: "Água", Descricao: "Água", Kcal: 0, Proteina_g: 0, Carbo_g: 0, Gordura_g: 0, Agua_ml: 1000 },
-          { Data: todayISO, Hora: "12:30", Tipo: "Refeição", Descricao: "Almoço: 220g frango + 200g arroz + 100g feijão", Kcal: 670, Proteina_g: 70, Carbo_g: 70, Gordura_g: 12, Agua_ml: 0 }
-        ],
-        treinos: sampleWorkouts
+        B: {
+          title: 'Treino B — Costas e Bíceps',
+          subtitle: 'Foco em puxar • 90–120s descanso',
+          badge: 'Musculação B',
+          modality: 'Musculação',
+          primary: ['back', 'biceps'],
+          secondary: ['forearms', 'traps'],
+          isCardio: false,
+          exercises: [
+            'Puxada alta frente (pegada aberta) — 4x 8–10',
+            'Remada baixa ou máquina neutra — 4x 8–10',
+            'Remada unilateral com halter (serrote) — 3x 10–12',
+            'Rosca direta com barra W — 4x 8–10',
+            'Rosca martelo com halteres — 3x 10–12'
+          ]
+        },
+        C: {
+          title: 'Treino C — Pernas Completo',
+          subtitle: 'Força e potência para corrida e areia',
+          badge: 'Musculação C',
+          modality: 'Musculação',
+          primary: ['quads', 'hamstrings', 'glutes', 'calves'],
+          secondary: ['abs'],
+          isCardio: false,
+          exercises: [
+            'Agachamento livre ou Hack Machine — 4x 6–8',
+            'Leg Press 45° — 4x 10–12',
+            'Stiff com barra ou halteres — 4x 8–10',
+            'Cadeira extensora — 3x 12–15',
+            'Mesa flexora — 3x 12–15',
+            'Panturrilha em pé na máquina — 4x 12–15'
+          ]
+        },
+        D: {
+          title: 'Treino D — Ombros, Trapézio e Abdômen',
+          subtitle: 'Estabilidade articular e core',
+          badge: 'Musculação D',
+          modality: 'Musculação',
+          primary: ['shoulders', 'traps', 'abs'],
+          secondary: ['triceps'],
+          isCardio: false,
+          exercises: [
+            'Desenvolvimento com halteres sentado — 4x 8–10',
+            'Elevação lateral com halteres — 4x 12–15',
+            'Crucifixo inverso (posterior) — 4x 12–15',
+            'Encolhimento com halteres (trapézio) — 3x 12–15',
+            'Abdômen: Cable Crunch + Prancha — 4x 15'
+          ]
+        },
+        corrida: {
+          title: 'Corrida (Runna) / Futevôlei',
+          subtitle: 'Condicionamento aeróbico e agilidade',
+          badge: 'Cardio / Esporte',
+          modality: 'Corrida',
+          primary: ['quads', 'hamstrings', 'calves', 'glutes'],
+          secondary: ['abs'],
+          isCardio: true,
+          exercises: [
+            'Aquecimento dinâmico (mobilidade quadril/tornozelo) — 5 min',
+            'Sessão principal Runna (Garmin) ou Jogo de Futevôlei',
+            'Hidratação extra (+500 ml) + alongamento leve'
+          ]
+        }
       };
-    }
 
-    let state = (() => {
+      function getTodayISO() {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = String(now.getMonth() + 1).padStart(2, '0');
+        var d = String(now.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function getNowHHMM() {
+        var now = new Date();
+        return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      }
+
+      function createInitialState() {
+        return {
+          dayMode: 'treino',
+          selectedWorkout: 'A',
+          garmin: {
+            Data: getTodayISO(),
+            Sleep_Score: '--',
+            Body_Battery: '--',
+            HRV: '--',
+            Passos_Ontem: '--',
+            Treino_Runna_Hoje: 'Conecte a planilha na aba Config'
+          },
+          alimentacao: [],
+          treinos: []
+        };
+      }
+
+      var appState = createInitialState();
       try {
-        const saved = localStorage.getItem('atleta_180d_state');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          parsed.apiUrl = localStorage.getItem('atleta_api_url') || DEFAULT_API_URL;
-          return parsed;
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            appState = Object.assign(createInitialState(), parsed);
+          }
         }
       } catch (e) {}
-      return getDefaultState();
-    })();
 
-    function persistState() {
-      localStorage.setItem('atleta_180d_state', JSON.stringify(state));
-    }
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) {}
+      }
 
-    // =========================================================================
-    // NAVEGAÇÃO E TOAST
-    // =========================================================================
-    function switchTab(tab) {
-      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`tab-${tab}`).classList.remove('hidden');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const isActive = btn.dataset.tab === tab;
-        btn.classList.toggle('text-orange-400', isActive);
-        btn.classList.toggle('text-slate-400', !isActive);
-      });
-
-      if (tab === 'calendario') renderCalendarAndHeatmap();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    let toastTimer;
-    function showToast(msg, color = 'bg-emerald-400') {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      document.getElementById('toast-dot').className = `w-2 h-2 rounded-full ${color}`;
-      toast.classList.remove('opacity-0', '-translate-y-2');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', '-translate-y-2');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2800);
-    }
-
-    // =========================================================================
-    // RENDERIZAÇÃO: ABA HOJE
-    // =========================================================================
-    function setDayType(type) {
-      state.dayType = type;
-      persistState();
-      renderToday();
-      showToast(type === 'treino' ? 'Meta ajustada: Dia de Treino (2100 kcal)' : 'Meta ajustada: Dia de Descanso (1850 kcal)', 'bg-orange-400');
-    }
-
-    function renderToday() {
-      // Toggle buttons
-      const isTreino = state.dayType === 'treino';
-      document.getElementById('btn-day-treino').className = isTreino
-        ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#FF7A00] text-white shadow-lg shadow-orange-500/25'
-        : 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all text-slate-400 hover:text-white';
-      document.getElementById('btn-day-descanso').className = !isTreino
-        ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#FF7A00] text-white shadow-lg shadow-orange-500/25'
-        : 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all text-slate-400 hover:text-white';
-
-      // Date label
-      const dateStr = new Date().toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short' });
-      document.getElementById('today-date-label').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
-
-      // Sync badge
-      const hasApi = Boolean(state.apiUrl && state.apiUrl.trim());
-      document.getElementById('sync-dot').className = `w-1.5 h-1.5 rounded-full ${hasApi ? 'bg-emerald-400' : 'bg-amber-400'}`;
-      document.getElementById('sync-text').textContent = hasApi ? 'Planilha Conectada' : 'Modo Local';
-
-      // Filter today's nutrition & water
-      const todayItems = state.alimentacao.filter(item => String(item.Data).startsWith(todayISO));
-      let kcal = 0, p = 0, c = 0, g = 0, water = 0;
-      const mealsOnly = [];
-
-      todayItems.forEach(item => {
-        kcal += Number(item.Kcal) || 0;
-        p += Number(item.Proteina_g) || 0;
-        c += Number(item.Carbo_g) || 0;
-        g += Number(item.Gordura_g) || 0;
-        water += Number(item.Agua_ml) || 0;
-        if ((Number(item.Kcal) || 0) > 0 || item.Tipo === 'Refeição') {
-          mealsOnly.push(item);
+      function getSavedUrl() {
+        try {
+          return (localStorage.getItem(URL_STORAGE_KEY) || '').trim();
+        } catch (e) {
+          return '';
         }
-      });
-
-      const kcalGoal = isTreino ? 2100 : 1850;
-      const cGoal = isTreino ? 190 : 130;
-      const pGoal = 190;
-      const gGoal = 65;
-
-      // Donut Chart (circumference = 351.86)
-      const pctKcal = Math.min(kcal / kcalGoal, 1);
-      const offset = 351.86 * (1 - pctKcal);
-      document.getElementById('kcal-ring').style.strokeDashoffset = offset;
-
-      const rem = kcalGoal - kcal;
-      document.getElementById('kcal-remaining').textContent = Math.abs(rem).toLocaleString('pt-BR');
-      document.getElementById('kcal-remaining-label').textContent = rem >= 0 ? 'kcal restantes' : 'kcal acima da meta';
-      document.getElementById('kcal-consumed-sub').textContent = `${kcal} / ${kcalGoal} kcal`;
-
-      // Macros
-      document.getElementById('macro-p-val').textContent = `${p}g`;
-      document.getElementById('macro-p-bar').style.width = `${Math.min((p / pGoal) * 100, 100)}%`;
-
-      document.getElementById('macro-c-val').textContent = `${c}g`;
-      document.getElementById('macro-c-goal').textContent = `${cGoal}g`;
-      document.getElementById('macro-c-bar').style.width = `${Math.min((c / cGoal) * 100, 100)}%`;
-
-      document.getElementById('macro-g-val').textContent = `${g}g`;
-      document.getElementById('macro-g-bar').style.width = `${Math.min((g / gGoal) * 100, 100)}%`;
-
-      // Animated Water Glass
-      const waterGoal = 4000;
-      const waterPct = Math.min(Math.round((water / waterGoal) * 100), 100);
-      document.getElementById('water-ml').textContent = water.toLocaleString('pt-BR');
-      document.getElementById('water-pct').textContent = `${waterPct}%`;
-      const waterRem = Math.max(waterGoal - water, 0);
-      document.getElementById('water-rem').textContent = waterRem > 0 ? `Faltam ${waterRem.toLocaleString('pt-BR')} ml` : 'Meta batida! 🎉';
-      // translateY: 115px = empty, 8px = full
-      const translateY = 115 - (107 * (waterPct / 100));
-      document.getElementById('water-level').style.transform = `translateY(${translateY}px)`;
-
-      // Garmin & Runna
-      const gm = state.garmin || {};
-      const sleepVal = Number(gm.Sleep_Score) || 0;
-      document.getElementById('garmin-sleep').textContent = gm.Sleep_Score ?? '--';
-      document.getElementById('sleep-ring').style.strokeDashoffset = 251.3 * (1 - Math.min(sleepVal / 100, 1));
-      document.getElementById('garmin-bb').textContent = gm.Body_Battery ? `${gm.Body_Battery}%` : '--';
-      document.getElementById('garmin-hrv').textContent = gm.HRV ? `${gm.HRV} ms` : '--';
-      document.getElementById('garmin-steps').textContent = gm.Passos_Ontem ? Number(gm.Passos_Ontem).toLocaleString('pt-BR') : '--';
-      document.getElementById('runna-today').textContent = `Runna: ${gm.Treino_Runna_Hoje || 'Sem corrida hoje'}`;
-
-      // Meals list
-      document.getElementById('meals-count').textContent = `${mealsOnly.length} registro${mealsOnly.length === 1 ? '' : 's'}`;
-      const listEl = document.getElementById('meals-list');
-      if (mealsOnly.length === 0) {
-        listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-500">Nenhuma refeição registrada hoje. Toque no botão <strong class="text-orange-400">+</strong> abaixo para registrar.</div>`;
-      } else {
-        listEl.innerHTML = mealsOnly.map(m => `
-          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/[0.03] border border-white/5">
-            <div class="min-w-0">
-              <div class="text-xs font-semibold text-white truncate">${m.Descricao}</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">${m.Hora || ''} • P: ${m.Proteina_g}g • C: ${m.Carbo_g}g • G: ${m.Gordura_g}g</div>
-            </div>
-            <span class="shrink-0 text-xs font-bold text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded-xl">${m.Kcal} kcal</span>
-          </div>
-        `).join('');
       }
-    }
 
-    // =========================================================================
-    // RENDERIZAÇÃO: ABA TREINO & ANATOMIA
-    // =========================================================================
-    function selectWorkout(key) {
-      state.selectedWorkout = key;
-      persistState();
-      renderWorkoutTab();
-    }
+      var toastTimeout = null;
+      window.showToast = function (msg, dotColor) {
+        var box = document.getElementById('toast-box');
+        var msgEl = document.getElementById('toast-message');
+        var dotEl = document.getElementById('toast-indicator');
+        if (!box || !msgEl) return;
+        msgEl.textContent = msg;
+        dotEl.style.backgroundColor = dotColor || '#00D4FF';
+        box.style.display = 'flex';
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () {
+          box.style.display = 'none';
+        }, 3000);
+      };
 
-    function renderWorkoutTab() {
-      const key = state.selectedWorkout;
-      const w = WORKOUTS[key];
-
-      // Update pills
-      document.querySelectorAll('.w-pill').forEach(btn => {
-        const active = btn.dataset.w === key;
-        if (active) {
-          btn.className = key === 'corrida'
-            ? 'w-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/25'
-            : key === 'futevolei'
-              ? 'w-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-yellow-400 text-slate-950 shadow-lg shadow-yellow-500/25'
-              : 'w-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-[#FF7A00] text-white shadow-lg shadow-orange-500/25';
-        } else {
-          btn.className = 'w-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10';
+      // ==================== NAVIGATION ====================
+      window.switchTab = function (tabName) {
+        var panels = ['hoje', 'treino', 'calendario', 'config'];
+        for (var i = 0; i < panels.length; i++) {
+          var p = document.getElementById('panel-' + panels[i]);
+          if (p) p.style.display = (panels[i] === tabName) ? 'block' : 'none';
         }
-      });
-
-      document.getElementById('workout-title').textContent = w.title;
-      document.getElementById('workout-subtitle').textContent = w.subtitle;
-      document.getElementById('workout-badge').textContent = w.badge;
-
-      // Update Muscle Anatomy SVG
-      document.querySelectorAll('.muscle-part').forEach(el => {
-        el.classList.remove('muscle-active', 'muscle-secondary', 'muscle-cardio');
-        const m = el.dataset.muscle;
-        if (!m) return;
-        if (w.primaryMuscles.includes(m)) {
-          el.classList.add(w.isCardio ? 'muscle-cardio' : 'muscle-active');
-        } else if (w.secondaryMuscles.includes(m)) {
-          el.classList.add('muscle-secondary');
+        var navBtns = document.querySelectorAll('.nav-item');
+        for (var j = 0; j < navBtns.length; j++) {
+          var isTarget = navBtns[j].getAttribute('data-nav') === tabName;
+          navBtns[j].style.color = isTarget ? '#FF6B00' : '#94A3B8';
         }
-      });
-
-      // Render Checklist
-      const checkedMap = state.checkedExercises[key] || {};
-      let doneCount = 0;
-      const listHtml = w.exercises.map((ex, idx) => {
-        const checked = Boolean(checkedMap[idx]);
-        if (checked) doneCount++;
-        return `
-          <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border transition cursor-pointer ${checked ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-white/[0.03] border-white/5 hover:bg-white/[0.06]'}">
-            <div class="flex items-center gap-3 min-w-0">
-              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleExercise('${key}', ${idx})" class="w-4 h-4 accent-orange-500 rounded cursor-pointer shrink-0" />
-              <span class="text-xs sm:text-sm font-medium ${checked ? 'line-through text-slate-400' : 'text-white'}">${ex.name}</span>
-            </div>
-            <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/5 text-slate-300">${ex.sets}</span>
-          </label>
-        `;
-      }).join('');
-
-      document.getElementById('exercise-list').innerHTML = listHtml;
-      document.getElementById('exercise-progress').textContent = `${doneCount} / ${w.exercises.length}`;
-    }
-
-    function toggleExercise(key, idx) {
-      if (!state.checkedExercises[key]) state.checkedExercises[key] = {};
-      state.checkedExercises[key][idx] = !state.checkedExercises[key][idx];
-      persistState();
-      renderWorkoutTab();
-    }
-
-    function completeSelectedWorkout() {
-      const w = WORKOUTS[state.selectedWorkout];
-      logWorkout(w.modality, w.title.split('—')[0].trim(), "Checklist concluído no Dashboard");
-      state.checkedExercises[state.selectedWorkout] = {};
-      persistState();
-      renderWorkoutTab();
-    }
-
-    // =========================================================================
-    // RENDERIZAÇÃO: ABA CALENDÁRIO & MAPA DE CALOR
-    // =========================================================================
-    function getDayActivityMap() {
-      const map = {};
-      state.treinos.forEach(t => {
-        const d = String(t.Data).split('T')[0];
-        if (!map[d]) map[d] = new Set();
-        map[d].add((t.Modalidade || 'Musculação').toLowerCase());
-      });
-      return map;
-    }
-
-    function getDayColorClass(modsSet) {
-      if (!modsSet || modsSet.size === 0) return 'bg-white/[0.06] text-slate-400';
-      if (modsSet.size >= 2) return 'bg-[#10B981] text-slate-950 font-bold shadow-md shadow-emerald-500/25';
-      const mod = Array.from(modsSet)[0];
-      if (mod.includes('corrida')) return 'bg-[#00D2FF] text-slate-950 font-bold shadow-md shadow-cyan-500/25';
-      if (mod.includes('fute')) return 'bg-[#EAB308] text-slate-950 font-bold shadow-md shadow-yellow-500/25';
-      return 'bg-[#FF7A00] text-white font-bold shadow-md shadow-orange-500/25';
-    }
-
-    function renderCalendarAndHeatmap() {
-      const map = getDayActivityMap();
-      const activeDaysCount = Object.keys(map).length;
-      document.getElementById('kpi-active-days').textContent = activeDaysCount;
-
-      // Calculate Streak
-      let streak = 0;
-      const cursor = new Date();
-      for (let i = 0; i < 365; i++) {
-        const iso = cursor.toISOString().split('T')[0];
-        if (map[iso]) {
-          streak++;
-        } else if (i > 0) {
-          break;
+        if (tabName === 'calendario') {
+          renderHeatmap();
         }
-        cursor.setDate(cursor.getDate() - 1);
-      }
-      document.getElementById('kpi-streak').textContent = streak;
+        window.scrollTo(0, 0);
+      };
 
-      // Monthly Calendar
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = now.getMonth();
-      document.getElementById('cal-month-title').textContent = now.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+      window.setDayMode = function (mode) {
+        appState.dayMode = mode;
+        saveState();
+        renderHoje();
+        window.showToast(mode === 'treino' ? 'Meta: Dia de Treino (2.100 kcal)' : 'Meta: Dia de Descanso (1.850 kcal)', '#FF6B00');
+      };
 
-      const firstDay = new Date(year, month, 1);
-      const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      // ==================== RENDER HOJE ====================
+      function renderHoje() {
+        var today = getTodayISO();
+        var isTreino = appState.dayMode === 'treino';
 
-      let calHtml = '';
-      for (let i = 0; i < startOffset; i++) calHtml += `<div></div>`;
-      for (let day = 1; day <= daysInMonth; day++) {
-        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        const mods = map[iso];
-        const isToday = iso === todayISO;
-        const colorClass = getDayColorClass(mods);
-        const ringClass = isToday ? 'ring-2 ring-white ring-offset-2 ring-offset-[#0A0D14]' : '';
-        const titleTxt = mods ? Array.from(mods).join(' + ') : 'Descanso';
-        calHtml += `
-          <button onclick="showToast('${day}/${month + 1}: ${titleTxt}', 'bg-orange-400')" class="w-9 h-9 mx-auto rounded-full flex items-center justify-center text-xs transition ${colorClass} ${ringClass}">
-            ${day}
-          </button>
-        `;
-      }
-      document.getElementById('monthly-calendar-grid').innerHTML = calHtml;
-
-      // 180-Day Heatmap
-      let heatHtml = '';
-      const startHeat = new Date();
-      startHeat.setDate(startHeat.getDate() - 179);
-      for (let i = 0; i < 180; i++) {
-        const d = new Date(startHeat);
-        d.setDate(startHeat.getDate() + i);
-        const iso = d.toISOString().split('T')[0];
-        const mods = map[iso];
-        let bg = 'bg-white/10';
-        if (mods && mods.size >= 2) bg = 'bg-[#10B981]';
-        else if (mods && mods.size === 1) {
-          const m = Array.from(mods)[0];
-          bg = m.includes('corrida') ? 'bg-[#00D2FF]' : m.includes('fute') ? 'bg-[#EAB308]' : 'bg-[#FF7A00]';
+        var btnTreino = document.getElementById('btn-mode-treino');
+        var btnDescanso = document.getElementById('btn-mode-descanso');
+        if (btnTreino && btnDescanso) {
+          btnTreino.className = isTreino
+            ? 'px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#FF6B00] text-white transition'
+            : 'px-3 py-1.5 rounded-full text-[11px] font-bold text-slate-400 transition';
+          btnDescanso.className = !isTreino
+            ? 'px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#FF6B00] text-white transition'
+            : 'px-3 py-1.5 rounded-full text-[11px] font-bold text-slate-400 transition';
         }
-        heatHtml += `<div title="${iso}" class="w-3.5 h-3.5 rounded-[4px] ${bg} transition hover:scale-125"></div>`;
-      }
-      document.getElementById('heatmap-grid').innerHTML = heatHtml;
-    }
 
-    // =========================================================================
-    // AÇÕES: ÁGUA, REFEIÇÃO, TREINO + SYNC GOOGLE APPS SCRIPT
-    // =========================================================================
-    async function postToSheet(aba, linha) {
-      if (!state.apiUrl || !state.apiUrl.trim()) return;
-      try {
-        await fetch(state.apiUrl.trim(), {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ aba, linha })
-        });
-      } catch (err) {
-        console.warn('Erro ao enviar para o Google Sheets:', err);
-      }
-    }
-
-    async function syncFromSheet(showFeedback = false) {
-      if (!state.apiUrl || !state.apiUrl.trim()) {
-        if (showFeedback) showToast('Cole a URL do Apps Script primeiro', 'bg-amber-400');
-        return;
-      }
-      try {
-        if (showFeedback) showToast('Sincronizando com a planilha...', 'bg-cyan-400');
-        const res = await fetch(state.apiUrl.trim());
-        const data = await res.json();
-        if (data.garmin && data.garmin.length > 0) {
-          state.garmin = data.garmin[data.garmin.length - 1];
+        // Connection badge
+        var url = getSavedUrl();
+        var connDot = document.getElementById('connection-dot');
+        var connLbl = document.getElementById('connection-label');
+        if (connDot && connLbl) {
+          connDot.style.backgroundColor = url ? '#10B981' : '#F59E0B';
+          connLbl.textContent = url ? 'Conectado' : 'Local';
         }
-        if (data.alimentacao) state.alimentacao = data.alimentacao;
-        if (data.treinos) state.treinos = data.treinos;
-        persistState();
-        renderToday();
-        renderCalendarAndHeatmap();
-        if (showFeedback) showToast('Dados atualizados da planilha!', 'bg-emerald-400');
-      } catch (err) {
-        if (showFeedback) showToast('Não foi possível ler a planilha. Verifique a URL.', 'bg-red-400');
-      }
-    }
 
-    function addWater(ml) {
-      const hora = new Date().toTimeString().slice(0, 5);
-      const entry = { Data: todayISO, Hora: hora, Tipo: "Água", Descricao: `Água +${ml}ml`, Kcal: 0, Proteina_g: 0, Carbo_g: 0, Gordura_g: 0, Agua_ml: ml };
-      state.alimentacao.push(entry);
-      persistState();
-      renderToday();
-      showToast(`+${ml} ml de água registrados!`, 'bg-cyan-400');
-      postToSheet("Alimentacao_Agua", [todayISO, hora, "Água", `Água +${ml}ml`, 0, 0, 0, 0, ml]);
-    }
+        // Date header
+        var dateEl = document.getElementById('header-date-text');
+        if (dateEl) {
+          try {
+            var formatted = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'short' });
+            dateEl.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1) + ' • Projeto 180D';
+          } catch (e) {}
+        }
 
-    function handleMealSubmit(e) {
-      e.preventDefault();
-      const hora = new Date().toTimeString().slice(0, 5);
-      const tipo = document.getElementById('meal-type').value || 'Refeição';
-      const desc = document.getElementById('meal-desc').value.trim();
-      const kcal = Number(document.getElementById('meal-kcal').value) || 0;
-      const p = Number(document.getElementById('meal-p').value) || 0;
-      const c = Number(document.getElementById('meal-c').value) || 0;
-      const g = Number(document.getElementById('meal-g').value) || 0;
+        // Garmin Card
+        var g = appState.garmin || {};
+        document.getElementById('val-sleep').textContent = (g.Sleep_Score !== undefined && g.Sleep_Score !== '') ? g.Sleep_Score : '--';
+        document.getElementById('val-bb').textContent = (g.Body_Battery !== undefined && g.Body_Battery !== '') ? (String(g.Body_Battery).indexOf('%') > -1 ? g.Body_Battery : g.Body_Battery + '%') : '--';
+        document.getElementById('val-hrv').textContent = (g.HRV !== undefined && g.HRV !== '') ? g.HRV : '--';
+        document.getElementById('val-steps').textContent = (g.Passos_Ontem && !isNaN(Number(g.Passos_Ontem))) ? Number(g.Passos_Ontem).toLocaleString('pt-BR') : (g.Passos_Ontem || '--');
+        document.getElementById('val-runna').textContent = 'Runna: ' + (g.Treino_Runna_Hoje || 'Sem corrida hoje');
 
-      const entry = { Data: todayISO, Hora: hora, Tipo: tipo, Descricao: desc, Kcal: kcal, Proteina_g: p, Carbo_g: c, Gordura_g: g, Agua_ml: 0 };
-      state.alimentacao.push(entry);
-      persistState();
-      renderToday();
-      e.target.reset();
-      closeModal();
-      showToast(`Salvo: ${kcal} kcal (${p}g P)`, 'bg-orange-400');
-      postToSheet("Alimentacao_Agua", [todayISO, hora, tipo, desc, kcal, p, c, g, 0]);
-    }
+        // Totals calculation for today
+        var totalKcal = 0, totalP = 0, totalC = 0, totalG = 0, totalWater = 0;
+        var todayMeals = [];
 
-    // =========================================================================
-    // RECONHECIMENTO DE VOZ (WEB SPEECH API) + CÁLCULO VIA GEMINI (APPS SCRIPT)
-    // =========================================================================
-    let recognition = null;
-    let isRecording = false;
-
-    function toggleVoiceRecording() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const statusEl = document.getElementById('mic-status');
-      const micBtn = document.getElementById('mic-btn');
-      const transcriptEl = document.getElementById('voice-transcript');
-
-      if (!SpeechRecognition) {
-        statusEl.textContent = 'Navegador sem captura direta — use o microfone do teclado abaixo.';
-        transcriptEl.focus();
-        showToast('Use o microfone do teclado do iOS para ditar', 'bg-amber-400');
-        return;
-      }
-
-      if (isRecording && recognition) {
-        recognition.stop();
-        return;
-      }
-
-      try {
-        recognition = new SpeechRecognition();
-        recognition.lang = 'pt-BR';
-        recognition.interimResults = true;
-        recognition.continuous = false;
-
-        recognition.onstart = () => {
-          isRecording = true;
-          micBtn.classList.add('mic-recording');
-          statusEl.textContent = 'Ouvindo... toque novamente para parar';
-          statusEl.classList.add('text-orange-400');
-        };
-
-        recognition.onresult = (event) => {
-          let textoFinal = '';
-          for (let i = 0; i < event.results.length; i++) {
-            textoFinal += event.results[i][0].transcript;
+        for (var i = 0; i < appState.alimentacao.length; i++) {
+          var item = appState.alimentacao[i];
+          var itemDate = String(item.Data || '').split('T')[0];
+          if (itemDate === today) {
+            var k = Number(item.Kcal) || 0;
+            var p = Number(item.Proteina_g) || 0;
+            var c = Number(item.Carbo_g) || 0;
+            var fat = Number(item.Gordura_g) || 0;
+            var w = Number(item.Agua_ml) || 0;
+            totalKcal += k;
+            totalP += p;
+            totalC += c;
+            totalG += fat;
+            totalWater += w;
+            if (k > 0 || String(item.Tipo || '').toLowerCase() !== 'água') {
+              if (w === 0 || k > 0) todayMeals.push(item);
+            }
           }
-          transcriptEl.value = textoFinal;
-        };
+        }
 
-        recognition.onerror = (event) => {
-          statusEl.textContent = 'Não foi possível capturar o áudio. Tente novamente ou digite.';
-          showToast('Erro no microfone: ' + event.error, 'bg-red-400');
-        };
+        var kcalGoal = isTreino ? 2100 : 1850;
+        var protGoal = 190;
+        var carbGoal = 100;
+        var fatGoal = 65;
 
-        recognition.onend = () => {
-          isRecording = false;
-          micBtn.classList.remove('mic-recording');
-          statusEl.classList.remove('text-orange-400');
-          statusEl.textContent = transcriptEl.value.trim()
-            ? 'Transcrição pronta! Revise e clique em Calcular.'
-            : 'Toque no microfone e fale o que você comeu';
-        };
+        document.getElementById('nutrition-goal-subtitle').textContent = isTreino
+          ? 'Meta Treino: 2.100 kcal • 190P / 100C / 65G'
+          : 'Meta Descanso: 1.850 kcal • 190P / 100C / 65G';
 
-        recognition.start();
-      } catch (err) {
-        statusEl.textContent = 'Use o microfone do teclado para ditar na caixa abaixo.';
+        var pctKcal = Math.min(Math.round((totalKcal / kcalGoal) * 100), 100);
+        document.getElementById('kcal-badge-pct').textContent = pctKcal + '%';
+
+        var ringEl = document.getElementById('ring-kcal');
+        var circumference = 301.59;
+        ringEl.style.strokeDashoffset = circumference * (1 - Math.min(totalKcal / kcalGoal, 1));
+
+        var remKcal = kcalGoal - totalKcal;
+        document.getElementById('val-kcal-rem').textContent = Math.abs(Math.round(remKcal)).toLocaleString('pt-BR');
+        document.getElementById('lbl-kcal-rem').textContent = remKcal >= 0 ? 'restantes' : 'excedidas';
+        document.getElementById('val-kcal-sub').textContent = Math.round(totalKcal) + ' / ' + kcalGoal;
+
+        document.getElementById('val-prot').textContent = Math.round(totalP) + 'g';
+        document.getElementById('bar-prot').style.width = Math.min((totalP / protGoal) * 100, 100) + '%';
+
+        document.getElementById('val-carb').textContent = Math.round(totalC) + 'g';
+        document.getElementById('bar-carb').style.width = Math.min((totalC / carbGoal) * 100, 100) + '%';
+
+        document.getElementById('val-fat').textContent = Math.round(totalG) + 'g';
+        document.getElementById('bar-fat').style.width = Math.min((totalG / fatGoal) * 100, 100) + '%';
+
+        // Water Glass
+        var waterGoal = 4000;
+        var waterPct = Math.min(Math.round((totalWater / waterGoal) * 100), 100);
+        document.getElementById('val-water-ml').textContent = Math.round(totalWater).toLocaleString('pt-BR');
+        document.getElementById('water-pct-badge').textContent = waterPct + '%';
+        var waterRem = Math.max(waterGoal - totalWater, 0);
+        document.getElementById('val-water-rem').textContent = waterRem > 0
+          ? 'Faltam ' + Math.round(waterRem).toLocaleString('pt-BR') + ' ml'
+          : 'Meta de 4L concluída! 🎉';
+
+        var translateY = 115 - (107 * (waterPct / 100));
+        document.getElementById('water-wave-group').style.transform = 'translateY(' + translateY + 'px)';
+
+        // Meals List
+        document.getElementById('meals-counter').textContent = todayMeals.length + (todayMeals.length === 1 ? ' registro' : ' registros');
+        var listContainer = document.getElementById('today-meals-container');
+        if (todayMeals.length === 0) {
+          listContainer.innerHTML = '<div class="text-center py-4 text-xs text-slate-500">Nenhuma refeição registrada hoje.</div>';
+        } else {
+          var html = '';
+          for (var m = todayMeals.length - 1; m >= 0; m--) {
+            var meal = todayMeals[m];
+            html += '<div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#0B0D10] border border-[#232833]">' +
+              '<div class="min-w-0">' +
+              '<div class="text-xs font-bold text-white truncate">' + escapeHtml(meal.Descricao || meal.Tipo || 'Refeição') + '</div>' +
+              '<div class="text-[11px] text-slate-400 mt-0.5">' + escapeHtml(meal.Hora || '') + ' • ' + Math.round(Number(meal.Proteina_g) || 0) + 'g P • ' + Math.round(Number(meal.Carbo_g) || 0) + 'g C • ' + Math.round(Number(meal.Gordura_g) || 0) + 'g G</div>' +
+              '</div>' +
+              '<span class="shrink-0 text-xs font-extrabold text-[#FF6B00] bg-[#FF6B00]/10 px-2.5 py-1 rounded-xl">' + Math.round(Number(meal.Kcal) || 0) + ' kcal</span>' +
+              '</div>';
+          }
+          listContainer.innerHTML = html;
+        }
       }
-    }
 
-    async function analyzeMealWithAI() {
-      const texto = document.getElementById('voice-transcript').value.trim();
-      if (!texto) {
-        showToast('Fale ou digite a refeição primeiro', 'bg-amber-400');
-        return;
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
 
-      const btn = document.getElementById('btn-ai-submit');
-      const originalText = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = '<span>⏳ Calculando macros com IA...</span>';
+      // ==================== WATER & MEAL MODAL ====================
+      window.addWater = function (ml) {
+        var today = getTodayISO();
+        var hora = getNowHHMM();
+        appState.alimentacao.push({
+          Data: today,
+          Hora: hora,
+          Tipo: 'Água',
+          Descricao: 'Água +' + ml + 'ml',
+          Kcal: 0,
+          Proteina_g: 0,
+          Carbo_g: 0,
+          Gordura_g: 0,
+          Agua_ml: ml
+        });
+        saveState();
+        renderHoje();
+        window.showToast('+' + ml + ' ml adicionados!', '#00D4FF');
+        sendPostToScript({
+          aba: 'Alimentacao_Agua',
+          linha: [today, hora, 'Água', 'Água +' + ml + 'ml', 0, 0, 0, 0, ml]
+        });
+      };
 
-      const hora = new Date().toTimeString().slice(0, 5);
+      window.openMealModal = function (subtab) {
+        var modal = document.getElementById('meal-modal');
+        if (modal) {
+          modal.style.display = 'flex';
+          window.switchModalSubtab(subtab || 'voice');
+        }
+      };
 
-      // Modo Demonstração local se não houver URL configurada
-      if (!state.apiUrl || !state.apiUrl.trim()) {
-        setTimeout(() => {
-          const demoRef = { tipo: 'Refeição', descricao: texto, kcal: 540, proteina: 48, carbo: 52, gordura: 14 };
-          state.alimentacao.push({
-            Data: todayISO, Hora: hora, Tipo: demoRef.tipo, Descricao: demoRef.descricao,
-            Kcal: demoRef.kcal, Proteina_g: demoRef.proteina, Carbo_g: demoRef.carbo, Gordura_g: demoRef.gordura, Agua_ml: 0
-          });
-          persistState();
-          renderToday();
-          document.getElementById('voice-transcript').value = '';
-          btn.disabled = false;
-          btn.innerHTML = originalText;
-          closeModal();
-          showToast(`Demo IA: ${demoRef.kcal} kcal • ${demoRef.proteina}g P • ${demoRef.carbo}g C`, 'bg-emerald-400');
-        }, 700);
-        return;
+      window.closeMealModal = function () {
+        stopMicIfRunning();
+        var modal = document.getElementById('meal-modal');
+        if (modal) {
+          modal.style.display = 'none';
+        }
+      };
+
+      window.switchModalSubtab = function (subtab) {
+        var subVoice = document.getElementById('modal-sub-voice');
+        var subManual = document.getElementById('modal-sub-manual');
+        var btnVoice = document.getElementById('modal-btn-voice');
+        var btnManual = document.getElementById('modal-btn-manual');
+
+        if (subtab === 'manual') {
+          stopMicIfRunning();
+          subVoice.style.display = 'none';
+          subManual.style.display = 'block';
+          btnManual.className = 'py-2.5 rounded-xl text-xs font-bold bg-[#FF6B00] text-white';
+          btnVoice.className = 'py-2.5 rounded-xl text-xs font-bold text-slate-400';
+        } else {
+          subManual.style.display = 'none';
+          subVoice.style.display = 'block';
+          btnVoice.className = 'py-2.5 rounded-xl text-xs font-bold bg-[#FF6B00] text-white';
+          btnManual.className = 'py-2.5 rounded-xl text-xs font-bold text-slate-400';
+        }
+      };
+
+      window.saveManualMeal = function () {
+        var tipo = document.getElementById('man-type').value || 'Refeição';
+        var desc = (document.getElementById('man-desc').value || '').trim();
+        var kcal = Number(document.getElementById('man-kcal').value) || 0;
+        var prot = Number(document.getElementById('man-prot').value) || 0;
+        var carb = Number(document.getElementById('man-carb').value) || 0;
+        var fat = Number(document.getElementById('man-fat').value) || 0;
+
+        if (!desc) {
+          window.showToast('Preencha a descrição da refeição', '#F59E0B');
+          return;
+        }
+
+        var today = getTodayISO();
+        var hora = getNowHHMM();
+
+        appState.alimentacao.push({
+          Data: today,
+          Hora: hora,
+          Tipo: tipo,
+          Descricao: desc,
+          Kcal: kcal,
+          Proteina_g: prot,
+          Carbo_g: carb,
+          Gordura_g: fat,
+          Agua_ml: 0
+        });
+        saveState();
+        renderHoje();
+
+        document.getElementById('man-desc').value = '';
+        document.getElementById('man-kcal').value = '';
+        document.getElementById('man-prot').value = '';
+        document.getElementById('man-carb').value = '';
+        document.getElementById('man-fat').value = '';
+
+        window.closeMealModal();
+        window.showToast('Refeição salva: ' + kcal + ' kcal', '#10B981');
+
+        sendPostToScript({
+          aba: 'Alimentacao_Agua',
+          linha: [today, hora, tipo, desc, kcal, prot, carb, fat, 0]
+        });
+      };
+
+      // ==================== SPEECH RECOGNITION & GEMINI AI ====================
+      var speechRec = null;
+      var micRecording = false;
+
+      function stopMicIfRunning() {
+        if (micRecording && speechRec) {
+          try { speechRec.stop(); } catch (e) {}
+        }
+        micRecording = false;
+        var btn = document.getElementById('btn-mic-toggle');
+        if (btn) btn.classList.remove('mic-active');
       }
 
-      try {
-        const res = await fetch(state.apiUrl.trim(), {
+      window.toggleMic = function () {
+        var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        var statusEl = document.getElementById('mic-status-label');
+        var btnEl = document.getElementById('btn-mic-toggle');
+        var textEl = document.getElementById('voice-food-text');
+
+        if (!SpeechRec) {
+          statusEl.textContent = 'Microfone direto indisponível neste navegador. Toque na caixa abaixo e use o microfone do teclado do iPhone.';
+          textEl.focus();
+          window.showToast('Use o microfone do teclado do iPhone', '#F59E0B');
+          return;
+        }
+
+        if (micRecording) {
+          stopMicIfRunning();
+          statusEl.textContent = 'Gravação pausada. Revise o texto e toque em Analisar.';
+          return;
+        }
+
+        try {
+          speechRec = new SpeechRec();
+          speechRec.lang = 'pt-BR';
+          speechRec.interimResults = true;
+          speechRec.continuous = false;
+
+          speechRec.onstart = function () {
+            micRecording = true;
+            btnEl.classList.add('mic-active');
+            statusEl.textContent = 'Ouvindo... fale sua refeição e toque para parar';
+          };
+
+          speechRec.onresult = function (event) {
+            var transcript = '';
+            for (var i = 0; i < event.results.length; i++) {
+              transcript += event.results[i][0].transcript;
+            }
+            textEl.value = transcript;
+          };
+
+          speechRec.onerror = function () {
+            micRecording = false;
+            btnEl.classList.remove('mic-active');
+            statusEl.textContent = 'Permissão de microfone bloqueada. Toque na caixa abaixo e use o ditado do teclado do iPhone.';
+            textEl.focus();
+          };
+
+          speechRec.onend = function () {
+            micRecording = false;
+            btnEl.classList.remove('mic-active');
+            statusEl.textContent = textEl.value.trim()
+              ? 'Texto capturado! Toque em "Analisar e Salvar com IA".'
+              : 'Toque no microfone para falar (ou use o ditado do teclado iOS)';
+          };
+
+          speechRec.start();
+        } catch (err) {
+          statusEl.textContent = 'Use o microfone do teclado do iPhone na caixa abaixo.';
+          textEl.focus();
+        }
+      };
+
+      window.submitVoiceMeal = function () {
+        var texto = (document.getElementById('voice-food-text').value || '').trim();
+        var tipo = document.getElementById('voice-meal-type').value || 'Refeição';
+
+        if (!texto) {
+          window.showToast('Fale ou digite o que você comeu primeiro', '#F59E0B');
+          return;
+        }
+
+        var url = getSavedUrl();
+        if (!url) {
+          window.showToast('Configure a URL do Apps Script na aba Config primeiro', '#F59E0B');
+          return;
+        }
+
+        var btn = document.getElementById('btn-submit-voice');
+        var origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '⏳ Analisando com Gemini IA...';
+
+        var today = getTodayISO();
+        var hora = getNowHHMM();
+
+        fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ acao: 'analisar_refeicao', texto })
-        });
-        const data = await res.json();
-
-        if (data.status === 'ok' && data.refeicao) {
-          const r = data.refeicao;
-          state.alimentacao.push({
-            Data: todayISO,
-            Hora: hora,
-            Tipo: r.tipo || 'Refeição',
-            Descricao: r.descricao || texto,
-            Kcal: Number(r.kcal) || 0,
-            Proteina_g: Number(r.proteina) || 0,
-            Carbo_g: Number(r.carbo) || 0,
-            Gordura_g: Number(r.gordura) || 0,
-            Agua_ml: 0
+          body: JSON.stringify({
+            acao: 'analisar_refeicao',
+            texto: texto,
+            tipo: tipo,
+            data: today,
+            hora: hora
+          })
+        })
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            if (data && data.status === 'ok' && data.refeicao) {
+              var r = data.refeicao;
+              appState.alimentacao.push({
+                Data: today,
+                Hora: hora,
+                Tipo: r.tipo || tipo,
+                Descricao: r.descricao || texto,
+                Kcal: Number(r.kcal) || 0,
+                Proteina_g: Number(r.proteina) || 0,
+                Carbo_g: Number(r.carbo) || 0,
+                Gordura_g: Number(r.gordura) || 0,
+                Agua_ml: 0
+              });
+              saveState();
+              renderHoje();
+              document.getElementById('voice-food-text').value = '';
+              window.closeMealModal();
+              window.showToast('IA salvou: ' + r.kcal + ' kcal (' + r.proteina + 'g P)', '#10B981');
+            } else {
+              window.showToast((data && data.erro) ? data.erro : 'Erro na resposta da IA', '#EF4444');
+            }
+          })
+          .catch(function () {
+            window.showToast('Falha ao conectar com o Apps Script', '#EF4444');
+          })
+          .finally(function () {
+            btn.disabled = false;
+            btn.textContent = origText;
           });
-          persistState();
-          renderToday();
-          document.getElementById('voice-transcript').value = '';
-          closeModal();
-          showToast(`IA salvou: ${r.kcal} kcal • ${r.proteina}g P • ${r.carbo}g C • ${r.gordura}g G`, 'bg-emerald-400');
-        } else {
-          showToast(data.erro || 'Erro ao calcular macros na IA', 'bg-red-400');
+      };
+
+      // ==================== TREINO TAB ====================
+      window.selectWorkout = function (key) {
+        appState.selectedWorkout = key;
+        saveState();
+        renderTreino();
+      };
+
+      function renderTreino() {
+        var key = appState.selectedWorkout || 'A';
+        var plan = WORKOUT_PLANS[key] || WORKOUT_PLANS.A;
+
+        var pills = document.querySelectorAll('.wk-pill');
+        for (var i = 0; i < pills.length; i++) {
+          var isSel = pills[i].getAttribute('data-wk') === key;
+          pills[i].className = isSel
+            ? 'wk-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-[#FF6B00] text-white'
+            : 'wk-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-[#14171D] border border-[#232833] text-slate-300';
         }
-      } catch (err) {
-        showToast('Erro de conexão com o Apps Script. Verifique a URL.', 'bg-red-400');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = originalText;
+
+        document.getElementById('wk-title').textContent = plan.title;
+        document.getElementById('wk-subtitle').textContent = plan.subtitle;
+        document.getElementById('wk-badge').textContent = plan.badge;
+
+        var zones = document.querySelectorAll('.muscle-zone');
+        for (var z = 0; z < zones.length; z++) {
+          zones[z].classList.remove('muscle-primary', 'muscle-secondary', 'muscle-cardio');
+          var m = zones[z].getAttribute('data-m');
+          if (!m) continue;
+          if (plan.primary.indexOf(m) > -1) {
+            zones[z].classList.add(plan.isCardio ? 'muscle-cardio' : 'muscle-primary');
+          } else if (plan.secondary.indexOf(m) > -1) {
+            zones[z].classList.add('muscle-secondary');
+          }
+        }
+
+        var exHtml = '';
+        for (var e = 0; e < plan.exercises.length; e++) {
+          exHtml += '<div class="p-3 rounded-2xl bg-[#0B0D10] border border-[#232833] text-xs font-medium text-slate-200 flex items-center gap-2.5">' +
+            '<span class="w-2 h-2 rounded-full bg-[#FF6B00] shrink-0"></span>' +
+            '<span>' + escapeHtml(plan.exercises[e]) + '</span>' +
+            '</div>';
+        }
+        document.getElementById('wk-exercises-list').innerHTML = exHtml;
       }
-    }
 
-    function resetLocalData() {
-      localStorage.removeItem('atleta_180d_state');
-      state = getDefaultState();
-      renderToday();
-      renderWorkoutTab();
-      renderCalendarAndHeatmap();
-      showToast('Dados locais restaurados', 'bg-amber-400');
-    }
+      window.logWorkout = function () {
+        var key = appState.selectedWorkout || 'A';
+        var plan = WORKOUT_PLANS[key] || WORKOUT_PLANS.A;
+        var today = getTodayISO();
+        var fichaNome = plan.title.split('—')[0].trim();
 
-    // =========================================================================
-    // MODAL & CONFIG
-    // =========================================================================
-    function openModal(tab = 'voice') {
-      const modal = document.getElementById('quick-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      switchModalTab(tab);
-    }
+        appState.treinos.push({
+          Data: today,
+          Modalidade: plan.modality,
+          Ficha_ou_Tipo: fichaNome,
+          Detalhes_Cargas: 'Concluído via App',
+          Concluido: 'Sim'
+        });
+        saveState();
+        window.showToast('Treino registrado: ' + fichaNome, '#10B981');
 
-    function closeModal() {
-      if (isRecording && recognition) recognition.stop();
-      const modal = document.getElementById('quick-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+        sendPostToScript({
+          aba: 'Treinos_Log',
+          linha: [today, plan.modality, fichaNome, 'Concluído via App', 'Sim']
+        });
+      };
 
-    function switchModalTab(tab) {
-      ['voice', 'manual'].forEach(t => {
-        document.getElementById(`form-${t}`).classList.toggle('hidden', t !== tab);
-        document.getElementById(`m-tab-${t}`).className = t === tab
-          ? 'py-2 rounded-xl text-xs font-bold bg-[#FF7A00] text-white transition'
-          : 'py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition';
+      // ==================== CALENDÁRIO HEATMAP ====================
+      function renderHeatmap() {
+        var map = {};
+        for (var i = 0; i < appState.treinos.length; i++) {
+          var t = appState.treinos[i];
+          var d = String(t.Data || '').split('T')[0];
+          if (!d) continue;
+          if (!map[d]) map[d] = [];
+          var mod = String(t.Modalidade || 'Musculação').toLowerCase();
+          if (map[d].indexOf(mod) === -1) map[d].push(mod);
+        }
+
+        var activeDays = Object.keys(map).length;
+        document.getElementById('stat-active-days').textContent = activeDays;
+
+        // Calculate Streak
+        var streak = 0;
+        var cursor = new Date();
+        for (var s = 0; s < 365; s++) {
+          var iso = cursor.getFullYear() + '-' + String(cursor.getMonth() + 1).padStart(2, '0') + '-' + String(cursor.getDate()).padStart(2, '0');
+          if (map[iso]) {
+            streak++;
+          } else if (s > 0) {
+            break;
+          }
+          cursor.setDate(cursor.getDate() - 1);
+        }
+        document.getElementById('stat-streak-days').textContent = streak;
+
+        // Render 365-day grid
+        var gridEl = document.getElementById('annual-heatmap');
+        var start = new Date();
+        start.setDate(start.getDate() - 364);
+        var html = '';
+
+        for (var dayIdx = 0; dayIdx < 365; dayIdx++) {
+          var cur = new Date(start);
+          cur.setDate(start.getDate() + dayIdx);
+          var dIso = cur.getFullYear() + '-' + String(cur.getMonth() + 1).padStart(2, '0') + '-' + String(cur.getDate()).padStart(2, '0');
+          var mods = map[dIso];
+          var bg = '#1E232E';
+          if (mods && mods.length >= 2) {
+            bg = '#34D399';
+          } else if (mods && mods.length === 1) {
+            bg = mods[0].indexOf('corrida') > -1 ? '#00D4FF' : '#FF6B00';
+          }
+          html += '<div title="' + dIso + '" style="background-color:' + bg + ';" class="w-3 h-3 rounded-[3px]"></div>';
+        }
+        gridEl.innerHTML = html;
+      }
+
+      // ==================== CONFIG & GOOGLE SHEETS SYNC ====================
+      function sendPostToScript(payloadObj) {
+        var url = getSavedUrl();
+        if (!url) return;
+        fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payloadObj)
+        }).catch(function (err) {
+          console.warn('Sync POST error:', err);
+        });
+      }
+
+      window.saveScriptUrl = function () {
+        var input = document.getElementById('input-script-url');
+        var val = (input.value || '').trim();
+        if (!val || val.indexOf('https://script.google.com/') !== 0) {
+          window.showToast('Cole uma URL válida começando com https://script.google.com/...', '#F59E0B');
+          return;
+        }
+        localStorage.setItem(URL_STORAGE_KEY, val);
+        renderHoje();
+        window.showToast('URL salva! Sincronizando...', '#10B981');
+        window.syncFromSheets(true);
+      };
+
+      window.syncFromSheets = function (notify) {
+        var url = getSavedUrl();
+        if (!url) {
+          if (notify) window.showToast('Cole a URL do Apps Script na aba Config', '#F59E0B');
+          return;
+        }
+        if (notify) window.showToast('Sincronizando planilha...', '#00D4FF');
+
+        fetch(url)
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            if (data && Array.isArray(data.garmin) && data.garmin.length > 0) {
+              appState.garmin = data.garmin[data.garmin.length - 1];
+            }
+            if (data && Array.isArray(data.alimentacao)) {
+              appState.alimentacao = data.alimentacao;
+            }
+            if (data && Array.isArray(data.treinos)) {
+              appState.treinos = data.treinos;
+            }
+            saveState();
+            renderHoje();
+            renderHeatmap();
+            if (notify) window.showToast('Dados atualizados da planilha!', '#10B981');
+          })
+          .catch(function () {
+            if (notify) window.showToast('Erro ao ler a planilha. Verifique a URL.', '#EF4444');
+          });
+      };
+
+      window.resetLocalData = function () {
+        localStorage.removeItem(STORAGE_KEY);
+        appState = createInitialState();
+        renderHoje();
+        renderTreino();
+        renderHeatmap();
+        window.showToast('Cache local limpo', '#F59E0B');
+      };
+
+      // ==================== INITIALIZE ON LOAD ====================
+      window.addEventListener('DOMContentLoaded', function () {
+        var urlInput = document.getElementById('input-script-url');
+        if (urlInput) urlInput.value = getSavedUrl();
+        renderHoje();
+        renderTreino();
+        renderHeatmap();
+        if (getSavedUrl()) {
+          window.syncFromSheets(false);
+        }
       });
-    }
-    });
+    })();
   </script>
 </body>
 </html>
